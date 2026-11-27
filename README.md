@@ -4,6 +4,12 @@ NEXORA 是一个 AI 原生金融客户增长操作系统的高保真官网前端
 
 > NEXORA 是当前演示版本使用的暂定品牌名。
 
+## 公开地址
+
+- 源码仓库：https://github.com/michael0106/nexora-growth-os
+- 在线网站：https://michael0106.github.io/nexora-growth-os/
+- 发布方式：GitHub Pages，发布源为 `main` 分支根目录 `/`，已启用 HTTPS。
+
 ## 本地预览
 
 直接用浏览器打开 `index.html`，或在项目目录启动本地静态服务器：
