@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07110f">
+  <meta name="description" content="NEXORA 是 AI 原生金融客户增长操作系统，将自然语言目标编译为可审批、可执行、可监测、可回滚的增长计划，统一 CRM、营销、销售、服务与全渠道互动。">
+  <meta name="keywords" content="AI营销,金融CRM,客户增长,营销自动化,外汇CRM,保险科技,智能体,客户数据平台">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="NEXORA｜AI 原生金融客户增长操作系统">
+  <meta property="og:description" content="从一句业务目标，到可审批、可执行、可监测、可回滚的增长计划。">
+  <title>NEXORA｜AI 原生金融客户增长操作系统</title>
+  <link rel="preconnect" href="https://miaoda.feishu.cn">
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"NEXORA","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"AI 原生金融客户增长操作系统，统一客户状态、智能决策、受控执行与增量学习。","offers":{"@type":"Offer","availability":"https://schema.org/PreOrder"}}
+  </script>
+  <style>
+    /* ===== Design tokens ===== */
+    :root {
+      --ink: #0a1512;
+      --ink-2: #15241f;
+      --paper: #f4f6f1;
+      --white: #ffffff;
+      --muted: #63716b;
+      --line: rgba(10, 21, 18, .12);
+      --dark-line: rgba(255, 255, 255, .12);
+      --lime: #c7f96f;
+      --lime-strong: #a8ec3f;
+      --mint: #77dfb2;
+      --dark: #07110f;
+      --dark-2: #0b1915;
+      --dark-3: #11251e;
+      --radius: 24px;
+      --radius-sm: 14px;
+      --shadow: 0 24px 70px rgba(10, 25, 20, .10);
+      --max: 1200px;
+      --font: "Manrope", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--paper); line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    body.modal-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+    ::selection { color: var(--dark); background: var(--lime); }
+    :focus-visible { outline: 3px solid var(--lime-strong); outline-offset: 4px; }
+    .container { width: min(calc(100% - 48px), var(--max)); margin-inline: auto; }
+    .section { position: relative; padding: 112px 0; }
+    .section-dark { color: #f4f8f5; background: var(--dark); }
+    .section-white { background: #fff; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px; color: #3e5a50; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { width: 24px; height: 2px; content: ""; background: var(--lime-strong); }
+    .section-dark .eyebrow { color: #a5b7af; }
+    .section-heading { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .65fr); gap: 64px; align-items: end; margin-bottom: 56px; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -.035em; }
+    h2 { margin-bottom: 0; font-size: clamp(36px, 5vw, 60px); font-weight: 700; }
+    h3 { font-size: 23px; }
+    .section-intro { margin: 0; color: var(--muted); font-size: 17px; }
+    .section-dark .section-intro { color: #a7b8b0; }
+    .muted { color: var(--muted); }
+    .mono { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
+    .gradient-text { color: var(--lime); }
+    .skip-link { position: fixed; top: 10px; left: 10px; z-index: 1000; padding: 10px 16px; color: var(--dark); background: var(--lime); border-radius: 8px; transform: translateY(-150%); }
+    .skip-link:focus { transform: none; }
+    .scroll-progress { position: fixed; inset: 0 auto auto 0; z-index: 1001; width: 0; height: 3px; background: var(--lime); pointer-events: none; }
+    .cursor-glow { position: fixed; z-index: 0; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(199,249,111,.09), transparent 68%); transform: translate(-50%, -50%); pointer-events: none; opacity: 0; transition: opacity .3s; }
+    body.has-pointer .cursor-glow { opacity: 1; }
+
+    /* ===== Reusable controls ===== */
+    .btn { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 12px; padding: 0 22px; border: 1px solid transparent; border-radius: 12px; cursor: pointer; font-size: 14px; font-weight: 700; transition: transform .25s, background .25s, border-color .25s, box-shadow .25s; }
+    .btn svg { width: 18px; height: 18px; transition: transform .25s; }
+    .btn:hover svg { transform: translateX(4px); }
+    .btn-primary { color: var(--dark); background: var(--lime); box-shadow: 0 10px 30px rgba(199,249,111,.12); }
+    .btn-primary:hover { background: #d7ff91; box-shadow: 0 12px 35px rgba(199,249,111,.2); }
+    .btn-dark { color: #fff; background: var(--dark); }
+    .btn-dark:hover { background: #173128; }
+    .btn-ghost { color: #fff; border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.04); backdrop-filter: blur(12px); }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.08); }
+    .btn-light { color: var(--ink); border-color: var(--line); background: #fff; }
+    .btn-light:hover { border-color: #8d9e96; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; color: inherit; background: none; cursor: pointer; font-weight: 700; }
+    .text-link::after { content: "↗"; transition: transform .2s; }
+    .text-link:hover::after { transform: translate(3px, -3px); }
+    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 100px; color: #4e6259; background: rgba(255,255,255,.55); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .pill::before { width: 6px; height: 6px; content: ""; border-radius: 50%; background: #6abf8d; }
+    .pill-dark { color: #b9c9c1; border-color: var(--dark-line); background: rgba(255,255,255,.04); }
+    .reveal { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s ease; }
+    .reveal.reveal-pending { opacity: 0; transform: translateY(24px); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* ===== Navigation ===== */
+    .site-header { position: fixed; inset: 0 0 auto; z-index: 100; height: 80px; color: #fff; border-bottom: 1px solid transparent; transition: background .3s, border-color .3s, height .3s; }
+    .site-header.scrolled, .site-header.menu-open { height: 72px; border-color: rgba(255,255,255,.09); background: rgba(7,17,15,.9); backdrop-filter: blur(20px); }
+    .nav-wrap { display: flex; height: 100%; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 800; letter-spacing: .12em; }
+    .brand-mark { width: 30px; height: 30px; }
+    .brand small { margin-left: 2px; color: #9cafA6; font-size: 9px; font-weight: 600; letter-spacing: .08em; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { position: relative; color: #b8c6c0; font-size: 13px; font-weight: 600; }
+    .nav-links a::after { position: absolute; right: 0; bottom: -9px; left: 0; height: 2px; content: ""; background: var(--lime); transform: scaleX(0); transition: transform .25s; }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-actions .btn { min-height: 42px; padding-inline: 17px; }
+    .menu-toggle { display: none; width: 44px; height: 44px; place-items: center; border: 1px solid var(--dark-line); border-radius: 10px; background: transparent; cursor: pointer; }
+    .menu-toggle span, .menu-toggle::before, .menu-toggle::after { display: block; width: 19px; height: 1.5px; content: ""; background: #fff; transition: transform .25s, opacity .25s; }
+    .menu-toggle span { margin: 5px 0; }
+    .menu-open .menu-toggle span { opacity: 0; }
+    .menu-open .menu-toggle::before { transform: translateY(6.5px) rotate(45deg); }
+    .menu-open .menu-toggle::after { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* ===== Hero ===== */
+    .hero { position: relative; min-height: 900px; overflow: hidden; padding: 170px 0 84px; color: #fff; background: var(--dark); isolation: isolate; }
+    #networkCanvas { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; opacity: .65; }
+    .hero::before { position: absolute; z-index: -2; width: 720px; height: 720px; top: -280px; right: -180px; content: ""; border-radius: 50%; background: radial-gradient(circle, rgba(114,219,172,.13), transparent 65%); }
+    .hero::after { position: absolute; inset: auto 0 0; z-index: -1; height: 180px; content: ""; background: linear-gradient(transparent, var(--dark)); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(500px, 1.05fr); gap: 60px; align-items: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 28px; padding: 7px 12px; border: 1px solid rgba(199,249,111,.22); border-radius: 100px; color: #d8e8df; background: rgba(199,249,111,.06); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+    .hero-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 5px rgba(199,249,111,.09); animation: pulse 2.5s infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 9px rgba(199,249,111,0); } }
+    .hero h1 { max-width: 680px; margin-bottom: 26px; font-size: clamp(48px, 5.5vw, 76px); font-weight: 600; letter-spacing: -.055em; }
+    .hero-copy { max-width: 580px; margin-bottom: 32px; color: #adbbb5; font-size: 17px; line-height: 1.85; }
+    .hero-copy strong { color: #edf6f0; font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+    .hero-assurances { display: flex; flex-wrap: wrap; gap: 22px; color: #869a91; font-size: 12px; }
+    .hero-assurances span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-assurances svg { width: 15px; color: var(--lime); }
+
+    .mission-shell { position: relative; perspective: 1000px; }
+    .mission-shell::before { position: absolute; inset: 12% -8% -10%; z-index: -1; content: ""; border-radius: 50%; background: rgba(132,239,181,.13); filter: blur(70px); }
+    .mission-card { overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: 22px; background: rgba(12,27,22,.88); box-shadow: 0 40px 100px rgba(0,0,0,.4); backdrop-filter: blur(20px); transform: rotateY(-2deg) rotateX(1deg); transition: transform .2s ease-out; }
+    .window-bar { display: flex; height: 52px; align-items: center; justify-content: space-between; padding: 0 18px; border-bottom: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.025); }
+    .window-title { display: flex; align-items: center; gap: 10px; color: #c8d5ce; font-size: 11px; font-weight: 700; letter-spacing: .05em; }
+    .window-title svg { width: 16px; color: var(--lime); }
+    .window-dots { display: flex; gap: 6px; }
+    .window-dots i { width: 6px; height: 6px; border-radius: 50%; background: #3a4b44; }
+    .mission-body { padding: 22px; }
+    .autonomy-badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px; border: 1px solid rgba(199,249,111,.18); border-radius: 7px; color: var(--lime); background: rgba(199,249,111,.05); font-size: 10px; font-weight: 700; }
+    .prompt-label { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; color: #80958b; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .prompt-box { min-height: 100px; padding: 16px; border: 1px solid rgba(255,255,255,.11); border-radius: 12px; color: #e4ede8; background: rgba(0,0,0,.17); font-size: 13px; line-height: 1.75; }
+    .prompt-box .prompt-chip { display: inline-block; margin: 3px 3px 0 0; padding: 2px 7px; border-radius: 5px; color: #cdeca7; background: rgba(199,249,111,.09); }
+    .compile-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 18px; }
+    .compile-row small { color: #6f857a; font-size: 10px; }
+    .compile-btn { min-height: 38px; padding: 0 14px; border-radius: 8px; font-size: 11px; }
+    .compile-btn:disabled { cursor: wait; opacity: .65; }
+    .plan-output { position: relative; padding-left: 24px; }
+    .plan-output::before { position: absolute; top: 12px; bottom: 14px; left: 6px; width: 1px; content: ""; background: rgba(255,255,255,.12); }
+    .plan-step { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 8px 0; opacity: .42; transition: opacity .3s; }
+    .plan-step::before { position: absolute; top: 17px; left: -22px; width: 7px; height: 7px; content: ""; border: 2px solid #264237; border-radius: 50%; background: var(--dark-2); transition: background .3s, border-color .3s, box-shadow .3s; }
+    .plan-step.done, .plan-step.active { opacity: 1; }
+    .plan-step.done::before { border-color: var(--lime); background: var(--lime); }
+    .plan-step.active::before { border-color: var(--lime); box-shadow: 0 0 0 5px rgba(199,249,111,.08); animation: pulse 1.5s infinite; }
+    .plan-step b { display: block; margin-bottom: 2px; color: #e4ede8; font-size: 12px; font-weight: 600; }
+    .plan-step p { margin: 0; color: #7f948a; font-size: 10px; }
+    .step-status { padding-top: 3px; color: #789086; font-size: 9px; }
+    .plan-step.done .step-status { color: var(--lime); }
+    .approval-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 12px 14px; border: 1px solid rgba(199,249,111,.12); border-radius: 10px; background: rgba(199,249,111,.045); }
+    .approval-bar span { color: #a7b9af; font-size: 10px; }
+    .approval-bar strong { display: block; color: #e7f1eb; font-size: 11px; }
+    .approval-bar .approval-state { color: var(--lime); font-weight: 700; }
+    .demo-note { margin: 12px 0 0; color: #62766c; font-size: 9px; text-align: right; }
+    .hero-principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 84px; border-top: 1px solid rgba(255,255,255,.1); }
+    .principle { padding: 26px 24px 0 0; }
+    .principle + .principle { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.1); }
+    .principle strong { display: block; margin-bottom: 4px; color: var(--lime); font-size: 26px; font-weight: 500; letter-spacing: -.04em; }
+    .principle span { color: #8ea097; font-size: 11px; }
+
+    /* ===== Ecosystem strip ===== */
+    .ecosystem-strip { overflow: hidden; padding: 28px 0; border-bottom: 1px solid var(--line); background: #fff; }
+    .strip-label { margin-bottom: 18px; color: #87918c; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
+    .logo-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 38px; color: #6a7771; }
+    .logo-row span { font-size: 14px; font-weight: 800; letter-spacing: -.02em; }
+    .strip-note { margin: 16px 24px 0; color: #9aa29e; font-size: 9px; text-align: center; }
+
+    /* ===== Shift / comparison ===== */
+    .shift-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .shift-card { position: relative; overflow: hidden; min-height: 320px; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255,255,255,.56); transition: border-color .25s, transform .25s, box-shadow .25s; }
+    .shift-card:hover { border-color: #a4b5ac; box-shadow: var(--shadow); transform: translateY(-5px); }
+    .shift-number { display: inline-grid; width: 36px; height: 36px; place-items: center; margin-bottom: 54px; border: 1px solid var(--line); border-radius: 50%; color: #6f7f77; font-size: 11px; }
+    .shift-old { margin-bottom: 12px; color: #87928c; font-size: 13px; text-decoration: line-through; text-decoration-color: #adb6b1; }
+    .shift-card h3 { margin-bottom: 14px; font-size: 25px; }
+    .shift-card p { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+    .shift-arrow { position: absolute; top: 28px; right: 28px; width: 34px; color: #8b9c93; }
+
+    /* ===== Capabilities ===== */
+    .capability-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: -20px 0 32px; }
+    .filter-btn { padding: 9px 15px; border: 1px solid var(--line); border-radius: 100px; color: #5e6e66; background: transparent; cursor: pointer; font-size: 12px; font-weight: 600; transition: all .2s; }
+    .filter-btn:hover, .filter-btn.active { color: #fff; border-color: var(--dark); background: var(--dark); }
+    .capability-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .capability-card { --mx: 50%; --my: 50%; position: relative; min-height: 300px; overflow: hidden; padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: #fff; transition: opacity .3s, transform .25s, border-color .25s; }
+    .capability-card::before { position: absolute; inset: 0; content: ""; background: radial-gradient(320px circle at var(--mx) var(--my), rgba(168,236,63,.15), transparent 55%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+    .capability-card:hover { border-color: #9bb879; transform: translateY(-4px); }
+    .capability-card:hover::before { opacity: 1; }
+    .capability-card.is-hidden { display: none; }
+    .capability-top { position: relative; display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+    .capability-index { color: #93a098; font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+    .capability-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; color: #274c38; background: #eff7e6; }
+    .capability-icon svg { width: 20px; height: 20px; }
+    .capability-card h3 { position: relative; margin-bottom: 12px; font-size: 20px; }
+    .capability-card p { position: relative; margin-bottom: 20px; color: var(--muted); font-size: 13px; }
+    .tag-list { position: relative; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-list span { padding: 4px 8px; border-radius: 5px; color: #5f7067; background: #f0f3ee; font-size: 9px; font-weight: 600; }
+
+    /* ===== Customer graph ===== */
+    .graph-section { overflow: hidden; }
+    .graph-section::before { position: absolute; top: -250px; left: -180px; width: 600px; height: 600px; content: ""; border-radius: 50%; background: radial-gradient(circle, rgba(119,223,178,.08), transparent 65%); }
+    .graph-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: 80px; align-items: center; }
+    .graph-copy h2 { margin-bottom: 24px; }
+    .graph-copy > p { margin-bottom: 28px; color: #a0b1a8; font-size: 15px; }
+    .graph-benefits { display: grid; gap: 16px; }
+    .graph-benefit { display: flex; gap: 13px; color: #b6c6bd; font-size: 12px; }
+    .graph-benefit i { flex: 0 0 auto; width: 7px; height: 7px; margin-top: 7px; border-radius: 50%; background: var(--lime); }
+    .graph-ui { position: relative; min-height: 590px; border: 1px solid var(--dark-line); border-radius: 24px; background: radial-gradient(circle at 50% 42%, #142b23, #091511 65%); box-shadow: 0 30px 80px rgba(0,0,0,.22); }
+    .graph-toolbar { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; height: 52px; align-items: center; justify-content: space-between; padding: 0 18px; border-bottom: 1px solid var(--dark-line); color: #8ba095; font-size: 10px; }
+    .graph-live { display: flex; align-items: center; gap: 7px; }
+    .graph-live::before { width: 6px; height: 6px; content: ""; border-radius: 50%; background: var(--lime); }
+    .graph-canvas { position: absolute; inset: 52px 0 120px; width: 100%; height: calc(100% - 172px); }
+    .graph-canvas line { stroke: rgba(199,249,111,.18); stroke-width: 1; stroke-dasharray: 4 5; }
+    .graph-node { cursor: pointer; outline: none; }
+    .graph-node circle { fill: #142a22; stroke: #385447; stroke-width: 1.2; transition: fill .25s, stroke .25s, transform .25s; transform-box: fill-box; transform-origin: center; }
+    .graph-node text { fill: #b5c7bd; font-family: var(--font); font-size: 10px; text-anchor: middle; pointer-events: none; }
+    .graph-node:hover circle, .graph-node:focus circle, .graph-node.active circle { fill: #263f29; stroke: var(--lime); transform: scale(1.08); }
+    .graph-node.center circle { fill: var(--lime); stroke: var(--lime); }
+    .graph-node.center text { fill: var(--dark); font-weight: 800; }
+    .graph-detail { position: absolute; right: 16px; bottom: 16px; left: 16px; display: grid; grid-template-columns: 125px 1fr; gap: 16px; min-height: 96px; padding: 17px; border: 1px solid rgba(255,255,255,.1); border-radius: 13px; background: rgba(4,12,9,.75); backdrop-filter: blur(12px); }
+    .graph-detail-label { color: var(--lime); font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+    .graph-detail strong { display: block; margin-bottom: 4px; color: #eff8f2; font-size: 13px; }
+    .graph-detail p { margin: 0; color: #8fa399; font-size: 10px; }
+
+    /* ===== Journey simulation ===== */
+    .journey-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: 70px; align-items: start; }
+    .journey-sticky { position: sticky; top: 110px; }
+    .journey-sticky h2 { margin-bottom: 24px; }
+    .journey-sticky p { color: var(--muted); font-size: 15px; }
+    .journey-list { display: grid; gap: 12px; }
+    .journey-step { display: grid; grid-template-columns: 50px 1fr; gap: 18px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: #fff; transition: border-color .25s, box-shadow .25s; }
+    .journey-step:hover { border-color: #a3b39f; box-shadow: 0 14px 40px rgba(15,35,25,.07); }
+    .journey-step-num { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 12px; color: #274c38; background: #eef6e5; font-size: 12px; font-weight: 800; }
+    .journey-step h3 { margin: 1px 0 8px; font-size: 19px; }
+    .journey-step p { margin-bottom: 12px; color: var(--muted); font-size: 12px; }
+    .code-line { display: inline-block; padding: 6px 10px; border: 1px solid #e0e6df; border-radius: 7px; color: #597064; background: #f6f8f4; font-family: ui-monospace, monospace; font-size: 9px; }
+
+    /* ===== Industries ===== */
+    .industry-tabs { display: flex; gap: 8px; margin-bottom: 24px; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: #eef1eb; width: fit-content; }
+    .industry-tab { padding: 11px 20px; border: 0; border-radius: 9px; color: #65746c; background: transparent; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .industry-tab.active { color: var(--ink); background: #fff; box-shadow: 0 4px 14px rgba(10,25,18,.07); }
+    .industry-panel { display: grid; grid-template-columns: .9fr 1.1fr; overflow: hidden; min-height: 420px; border: 1px solid var(--line); border-radius: 24px; background: #fff; }
+    .industry-main { padding: 42px; }
+    .industry-kicker { margin-bottom: 16px; color: #718078; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+    .industry-main h3 { margin-bottom: 18px; font-size: 32px; }
+    .industry-main > p { margin-bottom: 26px; color: var(--muted); font-size: 14px; }
+    .industry-metrics { display: flex; flex-wrap: wrap; gap: 7px; }
+    .industry-metrics span { padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; color: #51665a; font-size: 10px; }
+    .industry-flow { display: flex; flex-direction: column; justify-content: center; padding: 38px; background: var(--dark); }
+    .flow-label { margin-bottom: 22px; color: #7f958a; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+    .flow-steps { display: flex; flex-wrap: wrap; gap: 8px; }
+    .flow-step { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #2b4238; border-radius: 8px; color: #d9e5de; background: #10221b; font-size: 11px; }
+    .flow-step::after { margin-left: 3px; color: #688176; content: "→"; }
+    .flow-step:last-child::after { content: ""; }
+    .flow-control { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 26px; }
+    .control-item { padding: 14px; border-radius: 10px; background: rgba(255,255,255,.05); }
+    .control-item small { display: block; margin-bottom: 4px; color: #748c80; font-size: 9px; }
+    .control-item strong { color: #dce8e1; font-size: 11px; font-weight: 600; }
+
+    /* ===== Architecture ===== */
+    .architecture-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .layer-stack { display: grid; gap: 8px; }
+    .layer-btn { display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; width: 100%; padding: 15px 17px; border: 1px solid var(--dark-line); border-radius: 12px; color: #a3b6ac; background: rgba(255,255,255,.025); cursor: pointer; text-align: left; transition: border-color .2s, background .2s, transform .2s; }
+    .layer-btn:hover { border-color: #526b5f; transform: translateX(4px); }
+    .layer-btn.active { color: #f2f8f4; border-color: rgba(199,249,111,.48); background: rgba(199,249,111,.07); }
+    .layer-num { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 8px; color: #8ea198; background: rgba(255,255,255,.06); font-size: 10px; }
+    .layer-btn.active .layer-num { color: var(--dark); background: var(--lime); }
+    .layer-btn strong { font-size: 13px; font-weight: 600; }
+    .layer-btn small { color: #6f897b; font-size: 9px; }
+    .architecture-detail { position: sticky; top: 110px; min-height: 420px; padding: 36px; border: 1px solid var(--dark-line); border-radius: 22px; background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.02)); }
+    .architecture-detail .detail-index { margin-bottom: 70px; color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+    .architecture-detail h3 { margin-bottom: 16px; font-size: 30px; }
+    .architecture-detail > p { margin-bottom: 26px; color: #9eb1a7; font-size: 14px; }
+    .component-cloud { display: flex; flex-wrap: wrap; gap: 7px; }
+    .component-cloud span { padding: 7px 10px; border: 1px solid #2b4438; border-radius: 7px; color: #c0d0c7; font-size: 10px; }
+    .architecture-rule { display: flex; align-items: flex-start; gap: 10px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--dark-line); color: #7f968a; font-size: 11px; }
+    .architecture-rule svg { flex: 0 0 auto; width: 16px; margin-top: 2px; color: var(--lime); }
+
+    /* ===== Autonomy ===== */
+    .autonomy-wrap { padding: 40px; border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: 0 20px 60px rgba(20,35,28,.05); }
+    .autonomy-scale { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); margin-bottom: 40px; }
+    .autonomy-scale::before { position: absolute; top: 20px; right: 10%; left: 10%; height: 1px; content: ""; background: #dce3dd; }
+    .autonomy-btn { position: relative; z-index: 1; display: grid; justify-items: center; gap: 10px; border: 0; color: #7a8881; background: transparent; cursor: pointer; font-size: 11px; }
+    .autonomy-btn i { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #dce3dd; border-radius: 50%; background: #fff; font-style: normal; font-weight: 800; transition: all .25s; }
+    .autonomy-btn.active { color: var(--ink); font-weight: 700; }
+    .autonomy-btn.active i { color: var(--dark); border-color: var(--lime-strong); background: var(--lime); box-shadow: 0 0 0 7px #f0f7e8; }
+    .autonomy-content { display: grid; grid-template-columns: .65fr 1fr 1fr; gap: 30px; align-items: start; padding-top: 28px; border-top: 1px solid var(--line); }
+    .autonomy-content h3 { margin: 0; font-size: 29px; }
+    .autonomy-content small { display: block; margin-bottom: 9px; color: #7c8b83; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+    .autonomy-content p { margin: 0; color: var(--muted); font-size: 13px; }
+    .autonomy-content ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; }
+    .governance-note { display: flex; align-items: center; gap: 14px; margin-top: 24px; padding: 18px 22px; border: 1px solid #d9e6c7; border-radius: 14px; color: #465d4d; background: #f1f7e9; font-size: 12px; }
+    .governance-note svg { flex: 0 0 auto; width: 20px; color: #4b713c; }
+
+    /* ===== Integrations ===== */
+    .integration-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; align-items: center; }
+    .integration-copy h2 { margin-bottom: 24px; }
+    .integration-copy > p { margin-bottom: 28px; color: var(--muted); font-size: 15px; }
+    .integration-points { display: grid; gap: 12px; margin-bottom: 28px; }
+    .integration-point { display: flex; align-items: center; gap: 11px; color: #42564c; font-size: 12px; }
+    .integration-point svg { width: 17px; color: #598044; }
+    .integration-board { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 26px; border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+    .integration-group { padding: 20px; border: 1px solid #e5eae4; border-radius: 15px; background: #fafbf8; }
+    .integration-group h3 { margin-bottom: 14px; color: #6f7e76; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .integration-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .integration-tags span { padding: 7px 9px; border: 1px solid #e0e6df; border-radius: 7px; color: #30473b; background: #fff; font-size: 10px; font-weight: 600; transition: transform .2s, border-color .2s; }
+    .integration-tags span:hover { border-color: #9eb886; transform: translateY(-2px); }
+    .integration-disclaimer { grid-column: 1 / -1; margin: 3px 0 0; color: #939e98; font-size: 9px; }
+
+    /* ===== FAQ & CTA ===== */
+    .faq-grid { display: grid; grid-template-columns: .65fr 1.35fr; gap: 80px; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-question { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; border: 0; background: transparent; cursor: pointer; text-align: left; font-size: 15px; font-weight: 700; }
+    .faq-question span:last-child { display: grid; flex: 0 0 auto; width: 26px; height: 26px; place-items: center; border: 1px solid var(--line); border-radius: 50%; transition: transform .25s; }
+    .faq-item.open .faq-question span:last-child { transform: rotate(45deg); }
+    .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s; }
+    .faq-answer > div { overflow: hidden; }
+    .faq-answer p { padding: 0 45px 22px 0; margin: 0; color: var(--muted); font-size: 13px; }
+    .faq-item.open .faq-answer { grid-template-rows: 1fr; }
+    .final-cta { position: relative; overflow: hidden; padding: 90px 0; background: var(--lime); }
+    .final-cta::after { position: absolute; right: -120px; bottom: -240px; width: 600px; height: 600px; content: ""; border: 1px solid rgba(7,17,15,.15); border-radius: 50%; box-shadow: 0 0 0 70px rgba(7,17,15,.035), 0 0 0 140px rgba(7,17,15,.025); }
+    .cta-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 50px; align-items: center; }
+    .cta-inner h2 { max-width: 750px; margin-bottom: 16px; }
+    .cta-inner p { max-width: 650px; margin: 0; color: #405232; font-size: 15px; }
+    .cta-inner .btn { min-height: 58px; padding-inline: 28px; white-space: nowrap; }
+
+    /* ===== Footer ===== */
+    .site-footer { padding: 64px 0 28px; color: #a1b2a9; background: var(--dark); }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 60px; padding-bottom: 52px; }
+    .footer-brand p { max-width: 320px; margin: 20px 0 0; color: #758b7f; font-size: 12px; }
+    .footer-col h3 { margin-bottom: 18px; color: #dce8e1; font-size: 11px; letter-spacing: .08em; }
+    .footer-col a { display: block; width: fit-content; margin: 10px 0; color: #82988c; font-size: 11px; }
+    .footer-col a:hover { color: var(--lime); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 24px; border-top: 1px solid var(--dark-line); color: #62796c; font-size: 9px; }
+
+    /* ===== Modal & toast ===== */
+    .modal { position: fixed; inset: 0; z-index: 500; display: none; align-items: center; justify-content: center; padding: 24px; }
+    .modal.open { display: flex; }
+    .modal-backdrop { position: absolute; inset: 0; background: rgba(3,10,7,.75); backdrop-filter: blur(8px); }
+    .modal-card { position: relative; width: min(100%, 620px); max-height: calc(100vh - 48px); overflow: auto; padding: 34px; border: 1px solid rgba(255,255,255,.14); border-radius: 22px; background: #fff; box-shadow: 0 35px 100px rgba(0,0,0,.3); }
+    .modal-close { position: absolute; top: 18px; right: 18px; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; font-size: 22px; }
+    .modal-card h2 { margin-bottom: 10px; padding-right: 35px; font-size: 32px; }
+    .modal-card > p { margin-bottom: 26px; color: var(--muted); font-size: 13px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #4d6055; font-size: 11px; font-weight: 700; }
+    .field input, .field select, .field textarea { width: 100%; padding: 12px 13px; border: 1px solid #d8e0d9; border-radius: 9px; color: var(--ink); background: #fbfcfa; font-size: 13px; outline: none; transition: border-color .2s, box-shadow .2s; }
+    .field textarea { min-height: 90px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #82a55e; box-shadow: 0 0 0 3px rgba(168,236,63,.15); }
+    .form-consent { display: flex; align-items: flex-start; gap: 9px; margin: 18px 0; color: #66776d; font-size: 10px; }
+    .form-consent input { margin-top: 3px; accent-color: #6c993f; }
+    .form-submit { width: 100%; }
+    .form-disclosure { margin: 12px 0 0; color: #89958e; font-size: 9px; text-align: center; }
+    .form-result { display: none; padding: 24px; border-radius: 14px; background: #f0f6e9; }
+    .form-result.show { display: block; }
+    .form-result h3 { margin-bottom: 10px; font-size: 20px; }
+    .form-result p { color: #53654f; font-size: 12px; }
+    .form-result .btn { margin-top: 8px; }
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 600; max-width: 340px; padding: 13px 18px; border: 1px solid #365146; border-radius: 10px; color: #eaf4ee; background: #10251d; box-shadow: 0 15px 50px rgba(0,0,0,.25); font-size: 12px; opacity: 0; transform: translateY(15px); pointer-events: none; transition: opacity .25s, transform .25s; }
+    .toast.show { opacity: 1; transform: none; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1080px) {
+      .nav-links { gap: 20px; }
+      .hero { padding-top: 145px; }
+      .hero-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .hero h1 { font-size: 54px; }
+      .graph-grid, .integration-layout { gap: 40px; }
+      .capability-card { min-height: 320px; }
+    }
+    @media (max-width: 900px) {
+      .container { width: min(calc(100% - 36px), var(--max)); }
+      .section { padding: 88px 0; }
+      .nav-links { position: absolute; top: 72px; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 12px 18px 22px; border-bottom: 1px solid var(--dark-line); background: rgba(7,17,15,.98); }
+      .menu-open .nav-links { display: flex; }
+      .nav-links a { padding: 13px 4px; }
+      .nav-links a::after { display: none; }
+      .menu-toggle { display: grid; }
+      .nav-actions .btn { display: none; }
+      .hero { min-height: auto; }
+      .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+      .hero-copy { max-width: 680px; }
+      .mission-shell { width: min(100%, 640px); margin: auto; }
+      .mission-card { transform: none; }
+      .section-heading { grid-template-columns: 1fr; gap: 22px; align-items: start; }
+      .shift-grid, .capability-grid { grid-template-columns: repeat(2, 1fr); }
+      .shift-card:last-child { grid-column: 1 / -1; min-height: 250px; }
+      .graph-grid, .journey-grid, .architecture-grid, .integration-layout, .faq-grid { grid-template-columns: 1fr; }
+      .graph-copy { max-width: 650px; }
+      .journey-sticky, .architecture-detail { position: static; }
+      .industry-panel { grid-template-columns: 1fr; }
+      .architecture-detail { min-height: 340px; }
+      .architecture-detail .detail-index { margin-bottom: 35px; }
+      .footer-grid { grid-template-columns: 1.5fr repeat(3, 1fr); gap: 30px; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(calc(100% - 28px), var(--max)); }
+      .section { padding: 72px 0; }
+      h2 { font-size: 37px; }
+      .brand small { display: none; }
+      .hero { padding: 125px 0 60px; }
+      .hero h1 { font-size: 46px; }
+      .hero-copy { font-size: 15px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .hero-assurances { gap: 12px; }
+      .mission-body { padding: 16px; }
+      .compile-row { align-items: flex-start; flex-direction: column; }
+      .compile-btn { width: 100%; }
+      .hero-principles { grid-template-columns: repeat(2, 1fr); margin-top: 56px; }
+      .principle { padding: 20px 10px 0 0; }
+      .principle + .principle { padding-left: 14px; }
+      .principle:nth-child(3) { padding-left: 0; border-left: 0; }
+      .logo-row { gap: 14px 22px; }
+      .logo-row span { font-size: 12px; }
+      .shift-grid, .capability-grid { grid-template-columns: 1fr; }
+      .shift-card, .shift-card:last-child { grid-column: auto; min-height: 280px; }
+      .capability-card { min-height: 280px; }
+      .graph-ui { min-height: 500px; }
+      .graph-canvas { bottom: 135px; height: calc(100% - 187px); }
+      .graph-detail { grid-template-columns: 1fr; gap: 5px; }
+      .journey-step { grid-template-columns: 40px 1fr; padding: 19px; gap: 12px; }
+      .journey-step-num { width: 38px; height: 38px; }
+      .industry-tabs { width: 100%; }
+      .industry-tab { flex: 1; padding-inline: 8px; }
+      .industry-main, .industry-flow { padding: 26px; }
+      .industry-main h3 { font-size: 27px; }
+      .flow-control { grid-template-columns: 1fr; }
+      .architecture-detail { padding: 26px; }
+      .autonomy-wrap { padding: 24px 18px; }
+      .autonomy-btn { font-size: 9px; }
+      .autonomy-btn i { width: 34px; height: 34px; }
+      .autonomy-scale::before { top: 17px; }
+      .autonomy-content { grid-template-columns: 1fr; gap: 20px; }
+      .integration-board { grid-template-columns: 1fr; padding: 16px; }
+      .cta-inner { grid-template-columns: 1fr; gap: 28px; }
+      .final-cta { padding: 68px 0; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { align-items: flex-start; flex-direction: column; }
+      .modal { padding: 12px; }
+      .modal-card { max-height: calc(100vh - 24px); padding: 26px 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .toast { right: 14px; bottom: 14px; left: 14px; max-width: none; }
+      .cursor-glow { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+      .cursor-glow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ===== Navigation ===== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="NEXORA 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 23V9l20 14V9" stroke="#c7f96f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="7" r="3" fill="#c7f96f"/><circle cx="26" cy="25" r="3" fill="#c7f96f"/></svg>
+        NEXORA <small>GROWTH OS</small>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="#capabilities">产品能力</a>
+        <a href="#how-it-works">工作方式</a>
+        <a href="#industries">行业方案</a>
+        <a href="#architecture">技术架构</a>
+        <a href="#developers">开放生态</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-primary open-demo" type="button">预约演示</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="top">
+      <canvas id="networkCanvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content reveal">
+            <div class="hero-badge"><i></i> AI-NATIVE FINANCIAL GROWTH OS</div>
+            <h1>不止生成营销。<br><span class="gradient-text">直接完成增长。</span></h1>
+            <p class="hero-copy">NEXORA 将一句业务目标编译为<strong>可审批、可执行、可监测、可回滚</strong>的增长计划。统一 CRM、营销、销售与服务，让 AI 在权限、预算与监管边界内持续优化真实业务结果。</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary magnetic open-demo" type="button">预约产品演示 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              <a class="btn btn-ghost magnetic" href="#how-it-works">查看它如何工作 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+            </div>
+            <div class="hero-assurances">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>人机协同</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>全链路可审计</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>模型与渠道中立</span>
+            </div>
+          </div>
+
+          <div class="mission-shell reveal">
+            <div class="mission-card" id="missionCard">
+              <div class="window-bar">
+                <div class="window-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg> MISSION CONTROL</div>
+                <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+              <div class="mission-body">
+                <div class="prompt-label"><span>自然语言业务目标</span><span class="autonomy-badge">L2 · 审批后执行</span></div>
+                <div class="prompt-box" id="promptBox">在不增加预算的情况下，提升东南亚市场 FTD，并控制退订与投诉。<br><span class="prompt-chip">预算不增</span><span class="prompt-chip">辖区合规</span><span class="prompt-chip">增量 FTD</span></div>
+                <div class="compile-row"><small>策略、数据、合规与执行智能体协同</small><button class="btn btn-primary compile-btn" id="compileBtn" type="button">编译增长计划 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+                <div class="plan-output" id="planOutput" aria-live="polite">
+                  <div class="plan-step" data-step="0"><div><b>解析目标与硬约束</b><p>预算上限 · 辖区策略 · 停止条件</p></div><span class="step-status">等待</span></div>
+                  <div class="plan-step" data-step="1"><div><b>诊断客户状态与断点</b><p>Lead → KYC → FTD · 身份与同意校验</p></div><span class="step-status">等待</span></div>
+                  <div class="plan-step" data-step="2"><div><b>生成并仲裁候选动作</b><p>WhatsApp · 邮件 · 应用内 · 人工电话</p></div><span class="step-status">等待</span></div>
+                  <div class="plan-step" data-step="3"><div><b>仿真、实验与回滚方案</b><p>频控冲突 · Holdout · 销售产能 · 灰度发布</p></div><span class="step-status">等待</span></div>
+                </div>
+                <div class="approval-bar"><div><span>执行状态</span><strong id="executionState">增长计划尚未编译</strong></div><span class="approval-state" id="approvalState">DRAFT</span></div>
+                <p class="demo-note">交互演示 · 展示流程而非真实业务效果</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-principles reveal">
+          <div class="principle"><strong>1</strong><span>统一客户状态图谱</span></div>
+          <div class="principle"><strong>9</strong><span>差异化产品引擎</span></div>
+          <div class="principle"><strong>L0–L4</strong><span>可控自治等级</span></div>
+          <div class="principle"><strong>7</strong><span>层解耦技术架构</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Ecosystem strip ===== -->
+    <div class="ecosystem-strip">
+      <div class="container">
+        <div class="strip-label">一个开放动作层，连接现有 AI 与金融科技栈</div>
+        <div class="logo-row" aria-label="目标连接生态"><span>WorkBuddy</span><span>Codex</span><span>Claude</span><span>DeepSeek</span><span>豆包</span><span>千问</span><span>Cherry Studio</span><span>MT4 / MT5</span><span>cTrader</span><span>AppsFlyer</span></div>
+        <p class="strip-note">名称仅表示标准协议下的目标兼容或集成生态，不构成合作声明；实际能力取决于各平台接口与企业配置。</p>
+      </div>
+    </div>
+
+    <!-- ===== Paradigm shift ===== -->
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">A fundamental shift</div><h2>传统营销自动化，<br>到此为止。</h2></div>
+          <p class="section-intro">不再把客户塞进静态流程，也不让大模型绕过企业规则。NEXORA 将业务目标、客户状态、动作执行与结果学习放入同一个受控闭环。</p>
+        </div>
+        <div class="shift-grid">
+          <article class="shift-card reveal"><span class="shift-number">01</span><svg class="shift-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="shift-old">固定 If / Else 旅程</div><h3>从静态规则<br>到持续状态</h3><p>实时理解账户、关系、行为、同意和服务上下文。每次互动都基于客户“此刻是谁、需要什么”，而非仅仅命中某个分群。</p></article>
+          <article class="shift-card reveal"><span class="shift-number">02</span><svg class="shift-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="shift-old">发送更多消息</div><h3>从营销触达<br>到业务完成</h3><p>发内容只是动作之一。系统还能安排销售电话、创建补件任务、发起服务、更新 CRM，并验证 KYC、FTD、续保等真实结果。</p></article>
+          <article class="shift-card reveal"><span class="shift-number">03</span><svg class="shift-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="shift-old">不可解释的 AI 黑盒</div><h3>从模型输出<br>到证据治理</h3><p>每个动作都有依据、权限、版本和审批记录。高风险动作默认人工审批，异常时可暂停、补偿或回滚。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Capabilities ===== -->
+    <section class="section section-white" id="capabilities">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">Nine growth engines</div><h2>一个系统，<br>九个差异化引擎。</h2></div>
+          <p class="section-intro">从目标理解到结果学习，从个体化内容到全球通信，从销售协同到金融级治理。点击分类，查看与你最相关的能力。</p>
+        </div>
+        <div class="capability-toolbar reveal" role="group" aria-label="筛选产品能力">
+          <button class="filter-btn active" type="button" data-filter="all">全部能力</button><button class="filter-btn" type="button" data-filter="intelligence">决策智能</button><button class="filter-btn" type="button" data-filter="execution">互动执行</button><button class="filter-btn" type="button" data-filter="trust">治理与生态</button>
+        </div>
+        <div class="capability-grid">
+          <article class="capability-card reveal" data-category="intelligence"><div class="capability-top"><span class="capability-index">ENGINE / 01</span><span class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M22 12h-3M12 22v-3M2 12h3"/></svg></span></div><h3>目标驱动增长智能体</h3><p>输入目标、约束和权限，自动产出分群、动作、渠道、销售任务、实验、预算与监测计划。</p><div class="tag-list"><span>Growth Plan</span><span>多智能体编排</span></div></article>
+          <article class="capability-card reveal" data-category="intelligence"><div class="capability-top"><span class="capability-index">ENGINE / 02</span><span class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9M13 7l5 9M7 18h10"/></svg></span></div><h3>客户状态图谱与长期记忆</h3><p>统一账户、订阅、IB、销售、家庭、保单、设备、同意和互动关系，而非只读联系人表。</p><div class="tag-list"><span>时序图模型</span><span>身份解析</span></div></article>
+          <article class="capability-card reveal" data-category="intelligence"><div class="capability-top"><span class="capability-index">ENGINE / 03</span><span class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m17 15 3 3-3 3"/></svg></span></div><h3>统一 NBA / NBC 动作仲裁</h3><p>营销、销售与服务共享决策：内容、优惠、电话、AI 对话、补件、服务，或明确“不打扰”。</p><div class="tag-list"><span>下一最佳行动</span><span>跨团队仲裁</span></div></article>
+          <article class="capability-card reveal" data-category="intelligence"><div class="capability-top"><span class="capability-index">ENGINE / 04</span><span class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4H5a1 1 0 0 0-1 1v3M16 4h3a1 1 0 0 1 1 1v3M8 20H5a1 1 0 0 1-1-1v-3M16 20h3a1 1 0 0 0 1-1v-3"/><path d="M8 12h8M12 8v8"/></svg></span></div><h3>旅程编译器与业务仿真</h3><p>上线前看到受众、冲突、渠道预览、合规问题、预算、预期路径与回滚方案。</p><div class="tag-list"><span>强类型 DAG</span><span>灰度与回滚</span></div></article>
+          <article class="capability-card reveal" data-category="intelligence"><div class="capability-top"><span class="capability-index">ENGINE / 05</span><span class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-5 3 3 5-7"/></svg></span></div><h3>增量与预算智能优化</h3><p>从打开率转向增量 FTD、续保、净收入或利润，把资源投向真正受动作影响的人。</p><div class="tag-list"><span>Uplift</span><span>Holdout</span><span>约束优化</span></div></article>
+          <article class="capability-card reveal" data-category="execution"><div class="capability-top"><span class="capability-index">ENGINE / 06</span><span class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></span></div><h3>证据绑定的个性化 Newsroom</h3><p>按个人兴趣动态选文，每项事实可回溯来源；简报可直接驱动学习、补件与销售跟进。</p><div class="tag-list"><span>逐句引用</span><span>适当性检查</span></div></article>
+          <article class="capability-card reveal" data-category="execution"><div class="capability-top"><span class="capability-index">ENGINE / 07</span><span class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></svg></span></div><h3>全球通信与语音控制面</h3><p>跨邮件、Push、应用内、SMS、WhatsApp 与人工/AI 电话延续同一对话，受控切换供应商。</p><div class="tag-list"><span>全渠道对话</span><span>智能路由</span></div></article>
+          <article class="capability-card reveal" data-category="trust"><div class="capability-top"><span class="capability-index">ENGINE / 08</span><span class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span></div><h3>金融级自治与证据治理</h3><p>精确配置自动、审批与禁止动作；重现每次决策的数据、模型、策略、理由与审批。</p><div class="tag-list"><span>Policy-as-Code</span><span>不可变审计</span></div></article>
+          <article class="capability-card reveal" data-category="trust"><div class="capability-top"><span class="capability-index">ENGINE / 09</span><span class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="3"/></svg></span></div><h3>开放工具与行业动作生态</h3><p>保留现有 CRM、KYC、交易、归因和通信商，通过标准协议添加受控动作，而非固定插件。</p><div class="tag-list"><span>MCP / API</span><span>Action Schema</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Customer state graph ===== -->
+    <section class="section section-dark graph-section" id="customer-graph">
+      <div class="container graph-grid">
+        <div class="graph-copy reveal"><div class="eyebrow">Customer state graph</div><h2>AI 看到的，<br>是完整的人。</h2><p>客户不是一行 CRM 记录。NEXORA 以事件溯源、身份解析与时序图模型，持续理解每一位客户的关系、状态、偏好与许可。</p><div class="graph-benefits"><div class="graph-benefit"><i></i><span>实时与批量数据共同更新客户状态</span></div><div class="graph-benefit"><i></i><span>区分会话记忆、长期偏好与不可变审计</span></div><div class="graph-benefit"><i></i><span>每项状态都带时间戳、来源、辖区与用途</span></div></div></div>
+        <div class="graph-ui reveal">
+          <div class="graph-toolbar"><span>CUSTOMER STATE / LIVE VIEW</span><span class="graph-live">点击节点探索</span></div>
+          <svg class="graph-canvas" viewBox="0 0 600 400" role="group" aria-label="可交互客户状态图谱">
+            <line x1="300" y1="190" x2="125" y2="80"/><line x1="300" y1="190" x2="300" y2="58"/><line x1="300" y1="190" x2="480" y2="85"/><line x1="300" y1="190" x2="510" y2="235"/><line x1="300" y1="190" x2="390" y2="340"/><line x1="300" y1="190" x2="190" y2="340"/><line x1="300" y1="190" x2="85" y2="240"/>
+            <g class="graph-node center active" tabindex="0" role="button" data-node="customer" aria-label="统一客户"><circle cx="300" cy="190" r="50"/><text x="300" y="187">统一客户</text><text x="300" y="203">Customer 360°</text></g>
+            <g class="graph-node" tabindex="0" role="button" data-node="kyc" aria-label="KYC状态"><circle cx="125" cy="80" r="38"/><text x="125" y="84">KYC 状态</text></g>
+            <g class="graph-node" tabindex="0" role="button" data-node="account" aria-label="交易账户"><circle cx="300" cy="58" r="38"/><text x="300" y="62">交易账户</text></g>
+            <g class="graph-node" tabindex="0" role="button" data-node="ib" aria-label="IB关系"><circle cx="480" cy="85" r="38"/><text x="480" y="89">IB 关系</text></g>
+            <g class="graph-node" tabindex="0" role="button" data-node="consent" aria-label="同意与偏好"><circle cx="510" cy="235" r="42"/><text x="510" y="239">同意与偏好</text></g>
+            <g class="graph-node" tabindex="0" role="button" data-node="policy" aria-label="家庭与保单"><circle cx="390" cy="340" r="40"/><text x="390" y="344">家庭 / 保单</text></g>
+            <g class="graph-node" tabindex="0" role="button" data-node="sales" aria-label="销售互动"><circle cx="190" cy="340" r="38"/><text x="190" y="344">销售互动</text></g>
+            <g class="graph-node" tabindex="0" role="button" data-node="subscription" aria-label="订阅与设备"><circle cx="85" cy="240" r="42"/><text x="85" y="244">订阅 / 设备</text></g>
+          </svg>
+          <div class="graph-detail" aria-live="polite"><div class="graph-detail-label" id="graphLabel">CUSTOMER</div><div><strong id="graphTitle">统一客户身份与实时状态</strong><p id="graphText">把跨系统身份、事件和关系合并为可解释、带时间的客户视图，为每次决策提供同一事实底座。</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== How it works ===== -->
+    <section class="section" id="how-it-works">
+      <div class="container journey-grid">
+        <div class="journey-sticky reveal"><div class="eyebrow">Goal to growth</div><h2>一句目标，<br>五步进入增长闭环。</h2><p>大模型负责理解与规划，确定性工作流负责执行，策略引擎负责准入，机器学习负责评分与优化，事件溯源负责记忆与审计。</p><button class="text-link" id="copyPrompt" type="button">复制示例业务目标</button></div>
+        <div class="journey-list">
+          <article class="journey-step reveal"><span class="journey-step-num">01</span><div><h3>解析目标与约束</h3><p>把业务语言转成可测量目标、硬约束、审批级、预算范围和停止条件。</p><span class="code-line">Goal → Constraints → Approval Policy</span></div></article>
+          <article class="journey-step reveal"><span class="journey-step-num">02</span><div><h3>诊断状态与生成候选</h3><p>定位生命周期断点，结合客户同意、疲劳、资格与风险生成内容、渠道、电话、服务或不动作。</p><span class="code-line">State → Candidate Actions → Hard Filters</span></div></article>
+          <article class="journey-step reveal"><span class="journey-step-num">03</span><div><h3>仿真、审批与灰度</h3><p>运行受众试算、Policy Lint、历史回放和销售产能检查；高风险动作审批后灰度发布。</p><span class="code-line">Simulate → Approve → Canary Release</span></div></article>
+          <article class="journey-step reveal"><span class="journey-step-num">04</span><div><h3>跨渠道执行与回执验证</h3><p>以事务、幂等和补偿动作执行消息、销售任务与 CRM 更新，统一标准化供应商回执。</p><span class="code-line">Execute → Verify → Compensate</span></div></article>
+          <article class="journey-step reveal"><span class="journey-step-num">05</span><div><h3>增量评估与受控学习</h3><p>通过 Holdout 与 Uplift 判断真实增量，在批准边界内调整时机、内容、渠道与预算。</p><span class="code-line">Measure Incrementality → Learn Safely</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Industries ===== -->
+    <section class="section section-white" id="industries">
+      <div class="container">
+        <div class="section-heading reveal"><div><div class="eyebrow">Industry-native by design</div><h2>同一增长内核，<br>不同金融语言。</h2></div><p class="section-intro">不是把通用营销模板换一套文案，而是为不同金融行业提供专属对象、生命周期、动作与治理策略。</p></div>
+        <div class="industry-tabs reveal" role="tablist" aria-label="选择行业"><button class="industry-tab active" id="tab-fx" role="tab" aria-selected="true" aria-controls="industryPanel" data-industry="fx">外汇 / CFD</button><button class="industry-tab" id="tab-insurance" role="tab" aria-selected="false" aria-controls="industryPanel" data-industry="insurance">保险</button><button class="industry-tab" id="tab-banking" role="tab" aria-selected="false" aria-controls="industryPanel" data-industry="banking">银行 / 财富</button></div>
+        <div class="industry-panel reveal" id="industryPanel" role="tabpanel" aria-labelledby="tab-fx">
+          <div class="industry-main"><div class="industry-kicker" id="industryKicker">FOREX & CFD</div><h3 id="industryTitle">从线索到首入金，<br>让营销与销售真正协同。</h3><p id="industryDescription">统一线索分配、KYC、首入金、交易激活和沉睡召回，联动 IB 归属、销售呼叫、市场教育与多品牌运营。</p><div class="industry-metrics" id="industryMetrics"><span>Lead-to-KYC</span><span>KYC-to-FTD</span><span>交易激活</span><span>净入金</span><span>CAC / LTV</span></div></div>
+          <div class="industry-flow"><div class="flow-label">NATIVE LIFECYCLE</div><div class="flow-steps" id="industryFlow"><span class="flow-step">线索</span><span class="flow-step">注册</span><span class="flow-step">KYC</span><span class="flow-step">首入金</span><span class="flow-step">激活</span><span class="flow-step">留存 / 召回</span></div><div class="flow-control" id="industryControls"><div class="control-item"><small>核心连接</small><strong>MT4 / MT5 / cTrader · KYC · PSP</strong></div><div class="control-item"><small>运行约束</small><strong>辖区准入 · DNC · IB 归因 · 录音权限</strong></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Architecture ===== -->
+    <section class="section section-dark" id="architecture">
+      <div class="container">
+        <div class="section-heading reveal"><div><div class="eyebrow">Composable architecture</div><h2>AI 负责思考，<br>系统负责守界。</h2></div><p class="section-intro">七层解耦架构，让聊天与 SaaS 共用权限和动作，让模型、渠道、行业核心系统都可替换。点击各层查看设计。</p></div>
+        <div class="architecture-grid">
+          <div class="layer-stack reveal" role="tablist" aria-label="技术架构层级">
+            <button class="layer-btn active" role="tab" aria-selected="true" data-layer="experience"><span class="layer-num">01</span><strong>体验层</strong><small>AI + SaaS</small></button>
+            <button class="layer-btn" role="tab" aria-selected="false" data-layer="agent"><span class="layer-num">02</span><strong>智能体控制层</strong><small>Orchestration</small></button>
+            <button class="layer-btn" role="tab" aria-selected="false" data-layer="decision"><span class="layer-num">03</span><strong>决策智能层</strong><small>Decisioning</small></button>
+            <button class="layer-btn" role="tab" aria-selected="false" data-layer="data"><span class="layer-num">04</span><strong>客户与知识层</strong><small>State + Context</small></button>
+            <button class="layer-btn" role="tab" aria-selected="false" data-layer="business"><span class="layer-num">05</span><strong>业务执行层</strong><small>Execution</small></button>
+            <button class="layer-btn" role="tab" aria-selected="false" data-layer="channel"><span class="layer-num">06</span><strong>渠道与行业连接层</strong><small>Connectors</small></button>
+            <button class="layer-btn" role="tab" aria-selected="false" data-layer="trust"><span class="layer-num">07</span><strong>信任与运行层</strong><small>Trust + Ops</small></button>
+          </div>
+          <div class="architecture-detail reveal" id="architectureDetail" role="tabpanel"><div class="detail-index" id="layerIndex">LAYER 01 / EXPERIENCE</div><h3 id="layerTitle">一个目标入口，<br>两种一致体验。</h3><p id="layerDescription">AI Command Center、标准 SaaS、销售与合规工作台共享同一权限和动作体系，不提供可绕过治理的聊天旁路。</p><div class="component-cloud" id="layerComponents"><span>AI Command Center</span><span>标准 SaaS</span><span>销售工作台</span><span>合规工作台</span><span>API / MCP</span></div><div class="architecture-rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Z"/></svg><span id="layerRule">自然语言与可视化操作，都经过相同的身份、权限、审批和审计。</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Autonomy ===== -->
+    <section class="section" id="governance">
+      <div class="container">
+        <div class="section-heading reveal"><div><div class="eyebrow">Governed autonomy</div><h2>自治不是放任，<br>而是精确授权。</h2></div><p class="section-intro">从只读分析到受条件约束的闭环优化，为每一类动作选择适当自治等级。点击等级查看权限边界。</p></div>
+        <div class="autonomy-wrap reveal">
+          <div class="autonomy-scale" role="tablist" aria-label="选择自治等级"><button class="autonomy-btn" role="tab" aria-selected="false" data-level="0"><i>L0</i><span>只读解释</span></button><button class="autonomy-btn" role="tab" aria-selected="false" data-level="1"><i>L1</i><span>建议草拟</span></button><button class="autonomy-btn active" role="tab" aria-selected="true" data-level="2"><i>L2</i><span>审批执行</span></button><button class="autonomy-btn" role="tab" aria-selected="false" data-level="3"><i>L3</i><span>边界自治</span></button><button class="autonomy-btn" role="tab" aria-selected="false" data-level="4"><i>L4</i><span>受控闭环</span></button></div>
+          <div class="autonomy-content" role="tabpanel"><div><small>CURRENT AUTONOMY</small><h3 id="autonomyTitle">L2 · 审批后执行</h3></div><div><small>AI 可以做什么</small><p id="autonomyDescription">AI 生成完整活动、电话任务、预算变更或 Newsletter 计划，经授权人员批准后由确定性执行器运行。</p></div><div><small>典型边界</small><ul id="autonomyExamples"><li>活动发布需审批</li><li>预算变更需审批</li><li>全程记录理由与版本</li></ul></div></div>
+        </div>
+        <div class="governance-note reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>默认安全：</strong>同意、DNC、辖区策略、人工介入与回滚都是运行时代码；未经同意触达、越权动作和重大未经审批决策以零为目标。</span></div>
+      </div>
+    </section>
+
+    <!-- ===== Developers / integrations ===== -->
+    <section class="section section-white" id="developers">
+      <div class="container integration-layout">
+        <div class="integration-copy reveal"><div class="eyebrow">Open by default</div><h2>连接你的栈，<br>不是替换你的栈。</h2><p>通过 API、Webhook、Event 与 MCP 工具描述，将 NEXORA 的受控动作接入你已有的 AI 工作台和金融基础设施。</p><div class="integration-points"><div class="integration-point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>统一 Action Schema 与幂等执行</div><div class="integration-point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>OAuth、最小权限、限流与沙箱</div><div class="integration-point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>渠道适配器与标准化回执</div></div><button class="text-link open-demo" type="button">讨论你的集成架构</button></div>
+        <div class="integration-board reveal">
+          <div class="integration-group"><h3>AI 工作台 / 目标兼容</h3><div class="integration-tags"><span>WorkBuddy</span><span>Codex</span><span>Claude</span><span>DeepSeek Harness</span><span>豆包电脑版</span><span>千问办公</span><span>Cherry Studio</span></div></div>
+          <div class="integration-group"><h3>金融业务</h3><div class="integration-tags"><span>MT4 / MT5</span><span>cTrader</span><span>Trader’s Room</span><span>KYC / AML</span><span>PSP</span><span>IB</span><span>Core Banking</span></div></div>
+          <div class="integration-group"><h3>消息、语音与互动</h3><div class="integration-tags"><span>Email</span><span>App Push</span><span>In-app</span><span>SMS</span><span>WhatsApp</span><span>Voice / SIP</span><span>Contact Center</span></div></div>
+          <div class="integration-group"><h3>数据、内容与测量</h3><div class="integration-tags"><span>AppsFlyer</span><span>Data Warehouse</span><span>Event Stream</span><span>Feature Store</span><span>RSS / Newsroom</span><span>BI</span></div></div>
+          <p class="integration-disclaimer">第三方名称仅用于说明目标连接生态，不代表已建立商业合作；具体集成范围以技术验证和平台开放能力为准。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section" id="faq">
+      <div class="container faq-grid">
+        <div class="reveal"><div class="eyebrow">Questions, answered</div><h2>从产品边界<br>开始说清楚。</h2></div>
+        <div class="faq-list reveal">
+          <div class="faq-item open"><button class="faq-question" type="button" aria-expanded="true"><span>NEXORA 会替换现有 CRM 或金融核心系统吗？</span><span>+</span></button><div class="faq-answer"><div><p>不必。产品定位为 AI 原生客户增长与业务执行层，可连接现有 CRM、MT4/MT5、KYC、支付、银行或保险核心系统。核心自研部分是客户状态、行业本体、智能体编排、动作仲裁、政策自治、仿真与效果评估。</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>自然语言操作会不会绕过企业权限？</span><span>+</span></button><div class="faq-answer"><div><p>不会。聊天与 SaaS 调用同一身份、权限、策略和审批体系。任何外部动作都经过硬规则过滤、Schema 校验、必要的仿真与审批，再交由确定性执行器完成。</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>是否绑定某一家大模型或通信供应商？</span><span>+</span></button><div class="faq-answer"><div><p>架构按模型与渠道中立设计。模型网关可按任务、成本、区域和风险选择模型；渠道适配器隔离通信商差异，并保留受控切换能力。实际支持范围以部署时的技术验证为准。</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>如何避免把全部转化都归功于 AI？</span><span>+</span></button><div class="faq-answer"><div><p>通过 Holdout、Uplift 和统一业务口径评估增量 FTD、续保、净收入或利润，而非只看点击率或模型自评。预算调整还需满足最小样本、上下限和停止规则。</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Final CTA ===== -->
+    <section class="final-cta">
+      <div class="container cta-inner reveal"><div><h2>把下一句业务目标，<br>变成真正的增长行动。</h2><p>从一个辖区、两条生命周期旅程开始，验证数据闭环、销售协同与增量价值。</p></div><button class="btn btn-dark magnetic open-demo" type="button">预约产品演示 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a class="brand" href="#top"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 23V9l20 14V9" stroke="#c7f96f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="7" r="3" fill="#c7f96f"/><circle cx="26" cy="25" r="3" fill="#c7f96f"/></svg>NEXORA</a><p>AI 原生金融客户增长操作系统。统一客户状态、智能决策、受控执行与增量学习。</p></div>
+        <div class="footer-col"><h3>产品</h3><a href="#capabilities">差异化引擎</a><a href="#customer-graph">客户状态图谱</a><a href="#how-it-works">旅程编译与仿真</a></div>
+        <div class="footer-col"><h3>方案</h3><a href="#industries">外汇 / CFD</a><a href="#industries">保险</a><a href="#industries">银行 / 财富</a></div>
+        <div class="footer-col"><h3>技术与信任</h3><a href="#architecture">技术架构</a><a href="#developers">开放生态</a><a href="#governance">自治与治理</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 NEXORA. All rights reserved.</span><span>NEXORA 为本页面暂定品牌名 · 页面所有流程数据均为交互演示</span></div>
+    </div>
+  </footer>
+
+  <!-- ===== Demo request modal ===== -->
+  <div class="modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoTitle" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" type="button" aria-label="关闭预约演示" data-close-modal>×</button>
+      <div id="formContainer">
+        <h2 id="demoTitle">预约产品演示</h2><p>告诉我们你的行业与优先场景。当前静态版本会先在前端生成需求摘要，不会发送或存储你的信息。</p>
+        <form id="demoForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="name">姓名 *</label><input id="name" name="name" autocomplete="name" required placeholder="你的姓名"></div>
+            <div class="field"><label for="email">工作邮箱 *</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="name@company.com"></div>
+            <div class="field"><label for="company">公司 *</label><input id="company" name="company" autocomplete="organization" required placeholder="公司名称"></div>
+            <div class="field"><label for="industry">所属行业</label><select id="industry" name="industry"><option>外汇 / CFD</option><option>保险</option><option>银行 / 财富</option><option>其他金融服务</option><option>其他行业</option></select></div>
+            <div class="field full"><label for="usecase">最想先解决的问题</label><textarea id="usecase" name="usecase" placeholder="例如：提升 KYC 到 FTD 的转化，统一销售电话与 WhatsApp 跟进，并保留人工审批。"></textarea></div>
+          </div>
+          <label class="form-consent"><input type="checkbox" id="consent" required><span>我了解这是静态演示表单；当前提交仅在浏览器本地生成摘要，不会向服务器发送信息。</span></label>
+          <button class="btn btn-dark form-submit" type="submit">生成演示需求摘要</button>
+          <p class="form-disclosure">正式上线时，可将此处接入企业 CRM 或安全的表单 API。</p>
+        </form>
+      </div>
+      <div class="form-result" id="formResult" role="status"><h3>需求摘要已生成</h3><p>信息未被发送或存储。你可以复制摘要并交给产品或销售团队；正式上线前需配置真实表单端点。</p><button class="btn btn-dark" id="copyBrief" type="button">复制需求摘要</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ===== Global state & utilities ===== */
+    (() => {
+      "use strict";
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const finePointer = window.matchMedia("(pointer: fine)").matches;
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+      const toast = $("#toast");
+      let toastTimer;
+      const showToast = (message) => {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+      };
+      const copyText = async (text, successMessage) => {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const area = document.createElement("textarea");
+            area.value = text;
+            area.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            area.remove();
+          }
+          showToast(successMessage);
+        } catch (error) {
+          showToast("复制失败，请手动选择文本复制");
+        }
+      };
+
+      /* ===== Navigation, progress & reveal ===== */
+      const header = $("#siteHeader");
+      const progress = $(".scroll-progress");
+      const onScroll = () => {
+        header.classList.toggle("scrolled", window.scrollY > 20);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      const menuToggle = $("#menuToggle");
+      menuToggle.addEventListener("click", () => {
+        const open = header.classList.toggle("menu-open");
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "关闭导航菜单" : "打开导航菜单");
+      });
+      $$(".nav-links a").forEach(link => link.addEventListener("click", () => {
+        header.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }));
+
+      const revealItems = $$(".reveal");
+      revealItems.forEach((element, index) => {
+        element.style.transitionDelay = `${Math.min(index % 3, 2) * 60}ms`;
+      });
+      const revealVisible = () => {
+        revealItems.forEach(element => {
+          if (element.classList.contains("is-visible")) return;
+          const rect = element.getBoundingClientRect();
+          if (rect.top < innerHeight * .94 && rect.bottom > 0) {
+            element.classList.remove("reveal-pending");
+            element.classList.add("is-visible");
+          } else if (!reducedMotion && rect.top >= innerHeight) {
+            element.classList.add("reveal-pending");
+          }
+        });
+      };
+      let revealQueued = false;
+      const queueReveal = () => {
+        if (revealQueued) return;
+        revealQueued = true;
+        requestAnimationFrame(() => { revealVisible(); revealQueued = false; });
+      };
+      window.addEventListener("scroll", queueReveal, { passive: true });
+      window.addEventListener("resize", queueReveal, { passive: true });
+      revealVisible();
+
+      const navSections = ["capabilities", "how-it-works", "industries", "architecture", "developers"];
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            $$(".nav-links a").forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
+          }
+        });
+      }, { rootMargin: "-25% 0px -65%", threshold: 0 });
+      navSections.forEach(id => { const section = document.getElementById(id); if (section) sectionObserver.observe(section); });
+
+      /* ===== Pointer glow, magnetic buttons & card spotlight ===== */
+      if (finePointer && !reducedMotion) {
+        document.body.classList.add("has-pointer");
+        const glow = $(".cursor-glow");
+        let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy;
+        window.addEventListener("pointermove", event => { tx = event.clientX; ty = event.clientY; }, { passive: true });
+        const animateGlow = () => {
+          gx += (tx - gx) * .12; gy += (ty - gy) * .12;
+          glow.style.left = `${gx}px`; glow.style.top = `${gy}px`;
+          requestAnimationFrame(animateGlow);
+        };
+        animateGlow();
+
+        $$(".magnetic").forEach(button => {
+          button.addEventListener("pointermove", event => {
+            const rect = button.getBoundingClientRect();
+            const x = (event.clientX - rect.left - rect.width / 2) * .12;
+            const y = (event.clientY - rect.top - rect.height / 2) * .16;
+            button.style.transform = `translate(${x}px, ${y}px)`;
+          });
+          button.addEventListener("pointerleave", () => { button.style.transform = ""; });
+        });
+        $$(".capability-card").forEach(card => {
+          card.addEventListener("pointermove", event => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+            card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+          });
+        });
+        const mission = $("#missionCard");
+        mission.addEventListener("pointermove", event => {
+          if (innerWidth < 900) return;
+          const rect = mission.getBoundingClientRect();
+          const rx = ((event.clientY - rect.top) / rect.height - .5) * -2.5;
+          const ry = ((event.clientX - rect.left) / rect.width - .5) * 3.5;
+          mission.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        mission.addEventListener("pointerleave", () => { mission.style.transform = ""; });
+      }
+
+      /* ===== Hero ambient network ===== */
+      const canvas = $("#networkCanvas");
+      const ctx = canvas.getContext("2d");
+      let nodes = [], canvasWidth = 0, canvasHeight = 0, animationFrame;
+      let pointer = { x: -1000, y: -1000 };
+      const setupCanvas = () => {
+        const ratio = Math.min(devicePixelRatio || 1, 2);
+        canvasWidth = canvas.clientWidth; canvasHeight = canvas.clientHeight;
+        canvas.width = canvasWidth * ratio; canvas.height = canvasHeight * ratio;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        const count = Math.min(52, Math.max(22, Math.floor(canvasWidth / 28)));
+        nodes = Array.from({ length: count }, () => ({ x: Math.random() * canvasWidth, y: Math.random() * canvasHeight, vx: (Math.random() - .5) * .12, vy: (Math.random() - .5) * .12, r: Math.random() * 1.3 + .5 }));
+      };
+      const drawNetwork = () => {
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+        nodes.forEach((node, index) => {
+          if (!reducedMotion) {
+            node.x += node.vx; node.y += node.vy;
+            if (node.x < 0 || node.x > canvasWidth) node.vx *= -1;
+            if (node.y < 0 || node.y > canvasHeight) node.vy *= -1;
+            const dxp = pointer.x - node.x, dyp = pointer.y - node.y;
+            const dp = Math.hypot(dxp, dyp);
+            if (dp < 140 && dp > 1) { node.x -= dxp / dp * .08; node.y -= dyp / dp * .08; }
+          }
+          for (let j = index + 1; j < nodes.length; j++) {
+            const other = nodes[j], dx = node.x - other.x, dy = node.y - other.y, distance = Math.hypot(dx, dy);
+            if (distance < 135) {
+              ctx.strokeStyle = `rgba(160, 220, 185, ${(1 - distance / 135) * .1})`;
+              ctx.lineWidth = .6; ctx.beginPath(); ctx.moveTo(node.x, node.y); ctx.lineTo(other.x, other.y); ctx.stroke();
+            }
+          }
+          ctx.fillStyle = "rgba(199,249,111,.28)"; ctx.beginPath(); ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2); ctx.fill();
+        });
+        if (!reducedMotion) animationFrame = requestAnimationFrame(drawNetwork);
+      };
+      setupCanvas(); drawNetwork();
+      window.addEventListener("resize", () => { cancelAnimationFrame(animationFrame); setupCanvas(); drawNetwork(); });
+      canvas.parentElement.addEventListener("pointermove", event => { const rect = canvas.getBoundingClientRect(); pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top }; }, { passive: true });
+      canvas.parentElement.addEventListener("pointerleave", () => { pointer = { x: -1000, y: -1000 }; });
+
+      /* ===== Goal compiler demo ===== */
+      const compileBtn = $("#compileBtn");
+      const planSteps = $$(".plan-step");
+      let compiling = false;
+      const resetPlan = () => {
+        planSteps.forEach(step => { step.className = "plan-step"; $(".step-status", step).textContent = "等待"; });
+        $("#executionState").textContent = "增长计划尚未编译";
+        $("#approvalState").textContent = "DRAFT";
+      };
+      compileBtn.addEventListener("click", async () => {
+        if (compiling) return;
+        compiling = true; compileBtn.disabled = true; resetPlan();
+        compileBtn.firstChild.textContent = "正在编译 ";
+        for (let i = 0; i < planSteps.length; i++) {
+          const step = planSteps[i];
+          step.classList.add("active"); $(".step-status", step).textContent = "处理中";
+          await new Promise(resolve => setTimeout(resolve, reducedMotion ? 30 : 620));
+          step.classList.remove("active"); step.classList.add("done"); $(".step-status", step).textContent = "完成";
+        }
+        $("#executionState").textContent = "计划已生成 · 等待营销与合规审批";
+        $("#approvalState").textContent = "APPROVAL REQUIRED";
+        compileBtn.firstChild.textContent = "重新编译 ";
+        compileBtn.disabled = false; compiling = false;
+      });
+
+      /* ===== Capability filters ===== */
+      $$(".filter-btn").forEach(button => button.addEventListener("click", () => {
+        $$(".filter-btn").forEach(item => item.classList.toggle("active", item === button));
+        const filter = button.dataset.filter;
+        $$(".capability-card").forEach(card => {
+          const visible = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("is-hidden", !visible);
+          if (visible) card.classList.add("is-visible");
+        });
+      }));
+
+      /* ===== Customer graph ===== */
+      const graphData = {
+        customer: ["CUSTOMER", "统一客户身份与实时状态", "把跨系统身份、事件和关系合并为可解释、带时间的客户视图，为每次决策提供同一事实底座。"],
+        kyc: ["KYC / COMPLIANCE", "知道客户此刻卡在哪一步", "同步证件、补件、审核与辖区资格；优先创建补件任务或服务，而不是盲目发送促销。"],
+        account: ["TRADING ACCOUNT", "连接 MT4 / MT5 / cTrader 业务状态", "把注册、首入金、交易激活与留存信号写入客户状态，同时保留来源和更新时间。"],
+        ib: ["IB / AFFILIATE", "理解归属、返佣与渠道关系", "将 IB、多层级伙伴、活动和客户归属纳入同一关系图，支持渠道动作与效果评估。"],
+        consent: ["CONSENT / PREFERENCE", "许可和偏好是决策的硬约束", "按辖区、用途、渠道和时间管理同意、退订、DNC、静默时段及内容偏好。"],
+        policy: ["HOUSEHOLD / POLICY", "面向保险与家庭的真实关系", "关联家庭成员、保单、续保和服务事件，让客户经理与数字渠道共享上下文。"],
+        sales: ["SALES / SERVICE", "每次通话和服务都更新下一步", "呼叫、转写、摘要、投诉与任务结果回流，避免营销、销售和服务重复或冲突触达。"],
+        subscription: ["SUBSCRIPTION / DEVICE", "兴趣、订阅与设备形成个体上下文", "结合简报阅读、渠道偏好、Push 设备和深链行为，动态选择内容、渠道与时机。"]
+      };
+      const selectGraphNode = node => {
+        $$(".graph-node").forEach(item => item.classList.toggle("active", item === node));
+        const data = graphData[node.dataset.node];
+        $("#graphLabel").textContent = data[0]; $("#graphTitle").textContent = data[1]; $("#graphText").textContent = data[2];
+      };
+      $$(".graph-node").forEach(node => {
+        node.addEventListener("click", () => selectGraphNode(node));
+        node.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectGraphNode(node); } });
+      });
+
+      /* ===== Industry tabs ===== */
+      const industries = {
+        fx: {
+          kicker: "FOREX & CFD", title: "从线索到首入金，<br>让营销与销售真正协同。",
+          description: "统一线索分配、KYC、首入金、交易激活和沉睡召回，联动 IB 归属、销售呼叫、市场教育与多品牌运营。",
+          metrics: ["Lead-to-KYC", "KYC-to-FTD", "交易激活", "净入金", "CAC / LTV"], flow: ["线索", "注册", "KYC", "首入金", "激活", "留存 / 召回"],
+          controls: [["核心连接", "MT4 / MT5 / cTrader · KYC · PSP"], ["运行约束", "辖区准入 · DNC · IB 归因 · 录音权限"]]
+        },
+        insurance: {
+          kicker: "INSURANCE", title: "从报价到续保，<br>让每次服务都保留上下文。",
+          description: "连接线索、报价、承保协同、保单服务、续保、加保和理赔沟通，让客户、代理人与服务团队共享同一状态。",
+          metrics: ["报价转化", "承保完成", "续保率", "加保率", "服务时效"], flow: ["线索", "报价", "承保协同", "保单服务", "续保", "加保 / 理赔沟通"],
+          controls: [["核心连接", "Policy Admin · 核保 · 理赔 · 代理人工作台"], ["运行约束", "保障范围准确 · 敏感信息 · 人工复核"]]
+        },
+        banking: {
+          kicker: "BANKING & WEALTH", title: "从开户到长期关系，<br>让下一最佳行动真正合适。",
+          description: "统一开户、产品激活、资金留存、下一最佳产品或服务，以及客户经理协同，在营销与服务信号之间集中仲裁。",
+          metrics: ["产品激活", "AUM / 存款留存", "产品持有", "增量收入", "客户体验"], flow: ["开户", "产品激活", "资金留存", "NBA / 服务", "RM 协同", "长期关系"],
+          controls: [["核心连接", "Core Banking · CRM · 数据平台 · RM 工作台"], ["运行约束", "资格与适当性 · 公平性 · 隐私 · 人工申诉"]]
+        }
+      };
+      $$(".industry-tab").forEach(tab => tab.addEventListener("click", () => {
+        $$(".industry-tab").forEach(item => { item.classList.toggle("active", item === tab); item.setAttribute("aria-selected", String(item === tab)); });
+        const data = industries[tab.dataset.industry];
+        $("#industryPanel").setAttribute("aria-labelledby", tab.id);
+        $("#industryKicker").textContent = data.kicker; $("#industryTitle").innerHTML = data.title; $("#industryDescription").textContent = data.description;
+        $("#industryMetrics").innerHTML = data.metrics.map(item => `<span>${item}</span>`).join("");
+        $("#industryFlow").innerHTML = data.flow.map(item => `<span class="flow-step">${item}</span>`).join("");
+        $("#industryControls").innerHTML = data.controls.map(([label, value]) => `<div class="control-item"><small>${label}</small><strong>${value}</strong></div>`).join("");
+      }));
+
+      /* ===== Architecture tabs ===== */
+      const layers = {
+        experience: ["LAYER 01 / EXPERIENCE", "一个目标入口，<br>两种一致体验。", "AI Command Center、标准 SaaS、销售与合规工作台共享同一权限和动作体系，不提供可绕过治理的聊天旁路。", ["AI Command Center", "标准 SaaS", "销售工作台", "合规工作台", "API / MCP"], "自然语言与可视化操作，都经过相同的身份、权限、审批和审计。"],
+        agent: ["LAYER 02 / AGENT CONTROL", "多智能体协同，<br>但任务始终可控。", "Planner、Agent Registry、Orchestrator 与共享状态机管理长任务，支持暂停、续跑、恢复、人工审批和撤销。", ["Planner", "Agent Registry", "Orchestrator", "State Machine", "Human Approval", "Evaluator"], "每个智能体只获得完成当前任务所需的数据、工具与权限。"],
+        decision: ["LAYER 03 / DECISIONING", "不同智能，<br>处理不同问题。", "规则处理确定性准入，机器学习负责评分与增量，大模型负责非结构化理解与解释，优化器处理预算和动作冲突。", ["Rules", "Predictive ML", "LLM", "Uplift", "Bandit", "Constraint Optimizer"], "高倾向不等于高增量；任何优化都要服从资格、风险、疲劳与成本约束。"],
+        data: ["LAYER 04 / STATE & KNOWLEDGE", "事实、状态与证据，<br>各有自己的位置。", "实时与批量数据进入统一客户状态和知识层，所有状态带时间戳、来源、辖区与用途，向量检索不替代事实系统。", ["Event Stream", "Identity Resolution", "Customer State Graph", "Feature Store", "Consent", "Evidence Store"], "短期会话、长期偏好和不可变审计记忆分层管理。"],
+        business: ["LAYER 05 / BUSINESS EXECUTION", "从计划到动作，<br>执行必须确定。", "旅程、CRM、销售任务、预算、订阅、Newsletter 与实验共享动作体系，通过事务、幂等和补偿动作可靠运行。", ["Journey Runtime", "CRM / Leads", "Sales Tasks", "Budget", "Subscriptions", "Experiments"], "执行结果和渠道回执写回客户状态，不让结果停留在供应商后台。"],
+        channel: ["LAYER 06 / CONNECTORS", "连接现有生态，<br>避免供应商锁定。", "通过适配器接入全渠道通信、语音、交易平台、KYC、支付、归因和金融核心系统，并标准化关键回执。", ["Email / Push / SMS", "WhatsApp / Voice", "MT4 / MT5 / cTrader", "KYC / PSP", "AppsFlyer", "Core Systems"], "适配器隔离供应商差异，路由和故障切换仍受企业策略控制。"],
+        trust: ["LAYER 07 / TRUST & OPS", "信任不是附加模块，<br>而是横切所有层。", "多租户、加密、数据驻留、审计、模型路由、成本、质量、红队、监控与回滚覆盖每次模型调用和业务动作。", ["RBAC / ABAC", "Data Residency", "Audit Trail", "Model Gateway", "Observability", "Rollback"], "按动作风险配置模型、审批和日志等级，同时控制每次完成业务动作的 AI 成本。"]
+      };
+      $$(".layer-btn").forEach(button => button.addEventListener("click", () => {
+        $$(".layer-btn").forEach(item => { item.classList.toggle("active", item === button); item.setAttribute("aria-selected", String(item === button)); });
+        const data = layers[button.dataset.layer];
+        $("#layerIndex").textContent = data[0]; $("#layerTitle").innerHTML = data[1]; $("#layerDescription").textContent = data[2];
+        $("#layerComponents").innerHTML = data[3].map(item => `<span>${item}</span>`).join(""); $("#layerRule").textContent = data[4];
+      }));
+
+      /* ===== Autonomy tabs ===== */
+      const autonomy = {
+        0: ["L0 · 只读查询与解释", "AI 读取经授权的数据，生成报表、客户摘要和原因分析，但不能创建或执行外部动作。", ["只读数据访问", "显示来源与时间", "不修改业务状态"]],
+        1: ["L1 · 建议与草拟", "AI 生成分群、内容、旅程、销售话术和实验建议，由人员审核并决定是否进入执行流程。", ["所有输出均为草稿", "人工编辑与确认", "记录模型及内容版本"]],
+        2: ["L2 · 审批后执行", "AI 生成完整活动、电话任务、预算变更或 Newsletter 计划，经授权人员批准后由确定性执行器运行。", ["活动发布需审批", "预算变更需审批", "全程记录理由与版本"]],
+        3: ["L3 · 边界内自动执行", "对已批准内容和低风险场景，AI 可自动优化发送时机、渠道、频控和异常回滚，但不能越过预算与辖区硬边界。", ["预设动作白名单", "频率与预算上限", "异常自动暂停"]],
+        4: ["L4 · 受条件约束的闭环自治", "仅在经过验证的限定场景中，允许多智能体持续优化和小幅预算重分配，并保留人工监督、停止条件与完整证据。", ["限定场景开放", "最小样本与停止规则", "重大动作仍需人工"]]
+      };
+      $$(".autonomy-btn").forEach(button => button.addEventListener("click", () => {
+        $$(".autonomy-btn").forEach(item => { item.classList.toggle("active", item === button); item.setAttribute("aria-selected", String(item === button)); });
+        const data = autonomy[button.dataset.level];
+        $("#autonomyTitle").textContent = data[0]; $("#autonomyDescription").textContent = data[1]; $("#autonomyExamples").innerHTML = data[2].map(item => `<li>${item}</li>`).join("");
+      }));
+
+      /* ===== FAQ ===== */
+      $$(".faq-question").forEach(button => button.addEventListener("click", () => {
+        const item = button.closest(".faq-item"), willOpen = !item.classList.contains("open");
+        $$(".faq-item").forEach(other => { other.classList.remove("open"); $(".faq-question", other).setAttribute("aria-expanded", "false"); });
+        if (willOpen) { item.classList.add("open"); button.setAttribute("aria-expanded", "true"); }
+      }));
+
+      /* ===== Copy helpers ===== */
+      $("#copyPrompt").addEventListener("click", () => copyText("在不增加预算的情况下，提升东南亚市场 FTD，并控制退订与投诉。请输出分群、动作、渠道、销售任务、实验、预算、审批与监测计划。", "示例业务目标已复制"));
+
+      /* ===== Accessible demo modal & local-only form ===== */
+      const modal = $("#demoModal"), form = $("#demoForm"), formContainer = $("#formContainer"), formResult = $("#formResult");
+      let lastFocused = null, generatedBrief = "";
+      const openModal = () => {
+        lastFocused = document.activeElement;
+        modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); document.body.classList.add("modal-open");
+        setTimeout(() => $("#name").focus(), 30);
+      };
+      const closeModal = () => {
+        modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); document.body.classList.remove("modal-open");
+        if (lastFocused) lastFocused.focus();
+      };
+      $$(".open-demo").forEach(button => button.addEventListener("click", openModal));
+      $$("[data-close-modal]").forEach(button => button.addEventListener("click", closeModal));
+      document.addEventListener("keydown", event => {
+        if (!modal.classList.contains("open")) return;
+        if (event.key === "Escape") closeModal();
+        if (event.key === "Tab") {
+          const focusable = $$("button, input, select, textarea, a[href]", modal).filter(item => !item.disabled && item.offsetParent !== null);
+          const first = focusable[0], last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+      });
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        generatedBrief = [`NEXORA 产品演示需求`, `姓名：${data.get("name")}`, `工作邮箱：${data.get("email")}`, `公司：${data.get("company")}`, `行业：${data.get("industry")}`, `优先场景：${data.get("usecase") || "待沟通"}`].join("\n");
+        formContainer.style.display = "none"; formResult.classList.add("show"); $(".modal-close").focus();
+      });
+      $("#copyBrief").addEventListener("click", () => copyText(generatedBrief, "需求摘要已复制"));
+      modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+    })();
+  </script>
+</body>
+</html>
