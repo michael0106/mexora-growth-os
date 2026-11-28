@@ -4,17 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#07110f">
-  <meta name="description" content="NEXORA 是 AI 原生金融客户增长操作系统，将自然语言目标编译为可审批、可执行、可监测、可回滚的增长计划，统一 CRM、营销、销售、服务与全渠道互动。">
+  <meta name="description" content="MEXORA 是 AI 原生金融客户增长操作系统，将自然语言目标编译为可审批、可执行、可监测、可回滚的增长计划，统一 CRM、营销、销售、服务与全渠道互动。">
   <meta name="keywords" content="AI营销,金融CRM,客户增长,营销自动化,外汇CRM,保险科技,智能体,客户数据平台">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="NEXORA｜AI 原生金融客户增长操作系统">
+  <meta property="og:title" content="MEXORA｜AI 原生金融客户增长操作系统">
   <meta property="og:description" content="从一句业务目标，到可审批、可执行、可监测、可回滚的增长计划。">
-  <title>NEXORA｜AI 原生金融客户增长操作系统</title>
+  <title>MEXORA｜AI 原生金融客户增长操作系统</title>
+  <meta name="application-name" content="MEXORA">
+  <meta name="apple-mobile-web-app-title" content="MEXORA">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307110f'/%3E%3Cpath d='M14 46V18l18 18 18-18v28' fill='none' stroke='%23c7f96f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='15' r='5' fill='%23c7f96f'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23c7f96f'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://miaoda.feishu.cn">
   <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"NEXORA","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"AI 原生金融客户增长操作系统，统一客户状态、智能决策、受控执行与增量学习。","offers":{"@type":"Offer","availability":"https://schema.org/PreOrder"}}
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"MEXORA","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"AI 原生金融客户增长操作系统，统一客户状态、智能决策、受控执行与增量学习。","offers":{"@type":"Offer","availability":"https://schema.org/PreOrder"}}
   </script>
   <style>
     /* ===== Design tokens ===== */
@@ -39,13 +42,14 @@
       --font: "Manrope", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    html { scroll-behavior: auto; scroll-padding-top: 88px; scrollbar-gutter: stable; }
+    section[id], #top { scroll-margin-top: 84px; }
     body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--paper); line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     body.modal-open { overflow: hidden; }
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font: inherit; }
     button, a { -webkit-tap-highlight-color: transparent; }
-    button { color: inherit; }
+    button { color: inherit; touch-action: manipulation; }
     img, svg { display: block; max-width: 100%; }
     ::selection { color: var(--dark); background: var(--lime); }
     :focus-visible { outline: 3px solid var(--lime-strong); outline-offset: 4px; }
@@ -90,9 +94,11 @@
     .pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 100px; color: #4e6259; background: rgba(255,255,255,.55); font-size: 11px; font-weight: 700; white-space: nowrap; }
     .pill::before { width: 6px; height: 6px; content: ""; border-radius: 50%; background: #6abf8d; }
     .pill-dark { color: #b9c9c1; border-color: var(--dark-line); background: rgba(255,255,255,.04); }
-    .reveal { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s ease; }
-    .reveal.reveal-pending { opacity: 0; transform: translateY(24px); }
+    .reveal { opacity: 1; transform: none; transition: opacity .55s ease, transform .55s ease; }
+    .reveal.reveal-pending { opacity: 0; transform: translateY(16px); }
     .reveal.is-visible { opacity: 1; transform: none; }
+    html.is-anchor-scrolling .reveal { transition: none !important; }
+    html.is-anchor-scrolling .reveal.reveal-pending { opacity: 1; transform: none; }
 
     /* ===== Navigation ===== */
     .site-header { position: fixed; inset: 0 0 auto; z-index: 100; height: 80px; color: #fff; border-bottom: 1px solid transparent; transition: background .3s, border-color .3s, height .3s; }
@@ -348,9 +354,13 @@
     /* ===== Modal & toast ===== */
     .modal { position: fixed; inset: 0; z-index: 500; display: none; align-items: center; justify-content: center; padding: 24px; }
     .modal.open { display: flex; }
-    .modal-backdrop { position: absolute; inset: 0; background: rgba(3,10,7,.75); backdrop-filter: blur(8px); }
-    .modal-card { position: relative; width: min(100%, 620px); max-height: calc(100vh - 48px); overflow: auto; padding: 34px; border: 1px solid rgba(255,255,255,.14); border-radius: 22px; background: #fff; box-shadow: 0 35px 100px rgba(0,0,0,.3); }
-    .modal-close { position: absolute; top: 18px; right: 18px; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; font-size: 22px; }
+    .modal-backdrop { position: absolute; inset: 0; background: rgba(3,10,7,.75); backdrop-filter: blur(8px); animation: fadeIn .22s ease-out; }
+    .modal-card { position: relative; width: min(100%, 620px); max-height: calc(100vh - 48px); overflow: auto; padding: 34px; border: 1px solid rgba(255,255,255,.14); border-radius: 22px; background: #fff; box-shadow: 0 35px 100px rgba(0,0,0,.3); animation: modalIn .26s cubic-bezier(.2,.8,.2,1); }
+    .modal-close { position: absolute; z-index: 3; top: 18px; right: 18px; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; cursor: pointer; font-size: 22px; line-height: 1; transition: background .2s, border-color .2s, transform .2s; }
+    .modal-close:hover { border-color: #9caea3; background: #f0f3ee; transform: rotate(90deg); }
+    @keyframes fadeIn { from { opacity: 0; } }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(12px) scale(.985); } }
+    @keyframes resultIn { from { opacity: 0; transform: translateY(8px); } }
     .modal-card h2 { margin-bottom: 10px; padding-right: 35px; font-size: 32px; }
     .modal-card > p { margin-bottom: 26px; color: var(--muted); font-size: 13px; }
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -364,11 +374,12 @@
     .form-consent input { margin-top: 3px; accent-color: #6c993f; }
     .form-submit { width: 100%; }
     .form-disclosure { margin: 12px 0 0; color: #89958e; font-size: 9px; text-align: center; }
-    .form-result { display: none; padding: 24px; border-radius: 14px; background: #f0f6e9; }
-    .form-result.show { display: block; }
+    .form-result { display: none; padding: 26px; border: 1px solid #dce8d0; border-radius: 14px; background: #f0f6e9; }
+    .form-result.show { display: block; margin-top: 30px; animation: resultIn .25s ease-out; }
     .form-result h3 { margin-bottom: 10px; font-size: 20px; }
     .form-result p { color: #53654f; font-size: 12px; }
-    .form-result .btn { margin-top: 8px; }
+    .form-result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .form-result-actions .btn { margin-top: 0; }
     .toast { position: fixed; right: 24px; bottom: 24px; z-index: 600; max-width: 340px; padding: 13px 18px; border: 1px solid #365146; border-radius: 10px; color: #eaf4ee; background: #10251d; box-shadow: 0 15px 50px rgba(0,0,0,.25); font-size: 12px; opacity: 0; transform: translateY(15px); pointer-events: none; transition: opacity .25s, transform .25s; }
     .toast.show { opacity: 1; transform: none; }
 
@@ -454,6 +465,7 @@
       .modal { padding: 12px; }
       .modal-card { max-height: calc(100vh - 24px); padding: 26px 20px; }
       .form-grid { grid-template-columns: 1fr; }
+      .modal-close { top: 14px; right: 14px; }
       .field.full { grid-column: auto; }
       .toast { right: 14px; bottom: 14px; left: 14px; max-width: none; }
       .cursor-glow { display: none; }
@@ -474,9 +486,9 @@
   <!-- ===== Navigation ===== -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-wrap">
-      <a class="brand" href="#top" aria-label="NEXORA 首页">
-        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 23V9l20 14V9" stroke="#c7f96f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="7" r="3" fill="#c7f96f"/><circle cx="26" cy="25" r="3" fill="#c7f96f"/></svg>
-        NEXORA <small>GROWTH OS</small>
+      <a class="brand" href="#top" aria-label="MEXORA 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 24V8l11 10L27 8v16" stroke="#c7f96f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="6" r="3" fill="#c7f96f"/><circle cx="27" cy="6" r="3" fill="#c7f96f"/></svg>
+        MEXORA <small>GROWTH OS</small>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="主导航">
         <a href="#capabilities">产品能力</a>
@@ -501,7 +513,7 @@
           <div class="hero-content reveal">
             <div class="hero-badge"><i></i> AI-NATIVE FINANCIAL GROWTH OS</div>
             <h1>不止生成营销。<br><span class="gradient-text">直接完成增长。</span></h1>
-            <p class="hero-copy">NEXORA 将一句业务目标编译为<strong>可审批、可执行、可监测、可回滚</strong>的增长计划。统一 CRM、营销、销售与服务，让 AI 在权限、预算与监管边界内持续优化真实业务结果。</p>
+            <p class="hero-copy">MEXORA 将一句业务目标编译为<strong>可审批、可执行、可监测、可回滚</strong>的增长计划。统一 CRM、营销、销售与服务，让 AI 在权限、预算与监管边界内持续优化真实业务结果。</p>
             <div class="hero-actions">
               <button class="btn btn-primary magnetic open-demo" type="button">预约产品演示 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               <a class="btn btn-ghost magnetic" href="#how-it-works">查看它如何工作 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
@@ -558,7 +570,7 @@
       <div class="container">
         <div class="section-heading reveal">
           <div><div class="eyebrow">A fundamental shift</div><h2>传统营销自动化，<br>到此为止。</h2></div>
-          <p class="section-intro">不再把客户塞进静态流程，也不让大模型绕过企业规则。NEXORA 将业务目标、客户状态、动作执行与结果学习放入同一个受控闭环。</p>
+          <p class="section-intro">不再把客户塞进静态流程，也不让大模型绕过企业规则。MEXORA 将业务目标、客户状态、动作执行与结果学习放入同一个受控闭环。</p>
         </div>
         <div class="shift-grid">
           <article class="shift-card reveal"><span class="shift-number">01</span><svg class="shift-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="shift-old">固定 If / Else 旅程</div><h3>从静态规则<br>到持续状态</h3><p>实时理解账户、关系、行为、同意和服务上下文。每次互动都基于客户“此刻是谁、需要什么”，而非仅仅命中某个分群。</p></article>
@@ -595,7 +607,7 @@
     <!-- ===== Customer state graph ===== -->
     <section class="section section-dark graph-section" id="customer-graph">
       <div class="container graph-grid">
-        <div class="graph-copy reveal"><div class="eyebrow">Customer state graph</div><h2>AI 看到的，<br>是完整的人。</h2><p>客户不是一行 CRM 记录。NEXORA 以事件溯源、身份解析与时序图模型，持续理解每一位客户的关系、状态、偏好与许可。</p><div class="graph-benefits"><div class="graph-benefit"><i></i><span>实时与批量数据共同更新客户状态</span></div><div class="graph-benefit"><i></i><span>区分会话记忆、长期偏好与不可变审计</span></div><div class="graph-benefit"><i></i><span>每项状态都带时间戳、来源、辖区与用途</span></div></div></div>
+        <div class="graph-copy reveal"><div class="eyebrow">Customer state graph</div><h2>AI 看到的，<br>是完整的人。</h2><p>客户不是一行 CRM 记录。MEXORA 以事件溯源、身份解析与时序图模型，持续理解每一位客户的关系、状态、偏好与许可。</p><div class="graph-benefits"><div class="graph-benefit"><i></i><span>实时与批量数据共同更新客户状态</span></div><div class="graph-benefit"><i></i><span>区分会话记忆、长期偏好与不可变审计</span></div><div class="graph-benefit"><i></i><span>每项状态都带时间戳、来源、辖区与用途</span></div></div></div>
         <div class="graph-ui reveal">
           <div class="graph-toolbar"><span>CUSTOMER STATE / LIVE VIEW</span><span class="graph-live">点击节点探索</span></div>
           <svg class="graph-canvas" viewBox="0 0 600 400" role="group" aria-label="可交互客户状态图谱">
@@ -674,7 +686,7 @@
     <!-- ===== Developers / integrations ===== -->
     <section class="section section-white" id="developers">
       <div class="container integration-layout">
-        <div class="integration-copy reveal"><div class="eyebrow">Open by default</div><h2>连接你的栈，<br>不是替换你的栈。</h2><p>通过 API、Webhook、Event 与 MCP 工具描述，将 NEXORA 的受控动作接入你已有的 AI 工作台和金融基础设施。</p><div class="integration-points"><div class="integration-point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>统一 Action Schema 与幂等执行</div><div class="integration-point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>OAuth、最小权限、限流与沙箱</div><div class="integration-point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>渠道适配器与标准化回执</div></div><button class="text-link open-demo" type="button">讨论你的集成架构</button></div>
+        <div class="integration-copy reveal"><div class="eyebrow">Open by default</div><h2>连接你的栈，<br>不是替换你的栈。</h2><p>通过 API、Webhook、Event 与 MCP 工具描述，将 MEXORA 的受控动作接入你已有的 AI 工作台和金融基础设施。</p><div class="integration-points"><div class="integration-point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>统一 Action Schema 与幂等执行</div><div class="integration-point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>OAuth、最小权限、限流与沙箱</div><div class="integration-point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>渠道适配器与标准化回执</div></div><button class="text-link open-demo" type="button">讨论你的集成架构</button></div>
         <div class="integration-board reveal">
           <div class="integration-group"><h3>AI 工作台 / 目标兼容</h3><div class="integration-tags"><span>WorkBuddy</span><span>Codex</span><span>Claude</span><span>DeepSeek Harness</span><span>豆包电脑版</span><span>千问办公</span><span>Cherry Studio</span></div></div>
           <div class="integration-group"><h3>金融业务</h3><div class="integration-tags"><span>MT4 / MT5</span><span>cTrader</span><span>Trader’s Room</span><span>KYC / AML</span><span>PSP</span><span>IB</span><span>Core Banking</span></div></div>
@@ -690,7 +702,7 @@
       <div class="container faq-grid">
         <div class="reveal"><div class="eyebrow">Questions, answered</div><h2>从产品边界<br>开始说清楚。</h2></div>
         <div class="faq-list reveal">
-          <div class="faq-item open"><button class="faq-question" type="button" aria-expanded="true"><span>NEXORA 会替换现有 CRM 或金融核心系统吗？</span><span>+</span></button><div class="faq-answer"><div><p>不必。产品定位为 AI 原生客户增长与业务执行层，可连接现有 CRM、MT4/MT5、KYC、支付、银行或保险核心系统。核心自研部分是客户状态、行业本体、智能体编排、动作仲裁、政策自治、仿真与效果评估。</p></div></div></div>
+          <div class="faq-item open"><button class="faq-question" type="button" aria-expanded="true"><span>MEXORA 会替换现有 CRM 或金融核心系统吗？</span><span>+</span></button><div class="faq-answer"><div><p>不必。产品定位为 AI 原生客户增长与业务执行层，可连接现有 CRM、MT4/MT5、KYC、支付、银行或保险核心系统。核心自研部分是客户状态、行业本体、智能体编排、动作仲裁、政策自治、仿真与效果评估。</p></div></div></div>
           <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>自然语言操作会不会绕过企业权限？</span><span>+</span></button><div class="faq-answer"><div><p>不会。聊天与 SaaS 调用同一身份、权限、策略和审批体系。任何外部动作都经过硬规则过滤、Schema 校验、必要的仿真与审批，再交由确定性执行器完成。</p></div></div></div>
           <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>是否绑定某一家大模型或通信供应商？</span><span>+</span></button><div class="faq-answer"><div><p>架构按模型与渠道中立设计。模型网关可按任务、成本、区域和风险选择模型；渠道适配器隔离通信商差异，并保留受控切换能力。实际支持范围以部署时的技术验证为准。</p></div></div></div>
           <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>如何避免把全部转化都归功于 AI？</span><span>+</span></button><div class="faq-answer"><div><p>通过 Holdout、Uplift 和统一业务口径评估增量 FTD、续保、净收入或利润，而非只看点击率或模型自评。预算调整还需满足最小样本、上下限和停止规则。</p></div></div></div>
@@ -708,12 +720,12 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-brand"><a class="brand" href="#top"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 23V9l20 14V9" stroke="#c7f96f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="7" r="3" fill="#c7f96f"/><circle cx="26" cy="25" r="3" fill="#c7f96f"/></svg>NEXORA</a><p>AI 原生金融客户增长操作系统。统一客户状态、智能决策、受控执行与增量学习。</p></div>
+        <div class="footer-brand"><a class="brand" href="#top"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 24V8l11 10L27 8v16" stroke="#c7f96f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="6" r="3" fill="#c7f96f"/><circle cx="27" cy="6" r="3" fill="#c7f96f"/></svg>MEXORA</a><p>AI 原生金融客户增长操作系统。统一客户状态、智能决策、受控执行与增量学习。</p></div>
         <div class="footer-col"><h3>产品</h3><a href="#capabilities">差异化引擎</a><a href="#customer-graph">客户状态图谱</a><a href="#how-it-works">旅程编译与仿真</a></div>
         <div class="footer-col"><h3>方案</h3><a href="#industries">外汇 / CFD</a><a href="#industries">保险</a><a href="#industries">银行 / 财富</a></div>
         <div class="footer-col"><h3>技术与信任</h3><a href="#architecture">技术架构</a><a href="#developers">开放生态</a><a href="#governance">自治与治理</a></div>
       </div>
-      <div class="footer-bottom"><span>© 2026 NEXORA. All rights reserved.</span><span>NEXORA 为本页面暂定品牌名 · 页面所有流程数据均为交互演示</span></div>
+      <div class="footer-bottom"><span>© 2026 MEXORA. All rights reserved.</span><span>MEXORA 为本页面暂定品牌名 · 页面所有流程数据均为交互演示</span></div>
     </div>
   </footer>
 
@@ -737,7 +749,7 @@
           <p class="form-disclosure">正式上线时，可将此处接入企业 CRM 或安全的表单 API。</p>
         </form>
       </div>
-      <div class="form-result" id="formResult" role="status"><h3>需求摘要已生成</h3><p>信息未被发送或存储。你可以复制摘要并交给产品或销售团队；正式上线前需配置真实表单端点。</p><button class="btn btn-dark" id="copyBrief" type="button">复制需求摘要</button></div>
+      <div class="form-result" id="formResult" role="status" aria-live="polite"><h3>需求摘要已生成</h3><p>信息未被发送或存储。你可以复制摘要并交给产品或销售团队；正式上线前需配置真实表单端点。</p><div class="form-result-actions"><button class="btn btn-dark" id="copyBrief" type="button">复制需求摘要</button><button class="btn btn-light" id="editBrief" type="button">返回修改</button></div></div>
     </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -794,10 +806,65 @@
         menuToggle.setAttribute("aria-expanded", String(open));
         menuToggle.setAttribute("aria-label", open ? "关闭导航菜单" : "打开导航菜单");
       });
-      $$(".nav-links a").forEach(link => link.addEventListener("click", () => {
+      const closeMenu = () => {
         header.classList.remove("menu-open");
         menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "打开导航菜单");
+      };
+      $$(".nav-links a").forEach(link => link.addEventListener("click", closeMenu));
+
+      // Interruptible anchor navigation: visitor input immediately returns scroll control.
+      let anchorAnimation = 0;
+      let anchorReleaseTimer;
+      const rootElement = document.documentElement;
+      const releaseAnchorState = (delay = 120) => {
+        clearTimeout(anchorReleaseTimer);
+        anchorReleaseTimer = setTimeout(() => rootElement.classList.remove("is-anchor-scrolling"), delay);
+      };
+      const interruptAnchorScroll = () => {
+        if (!anchorAnimation) return;
+        cancelAnimationFrame(anchorAnimation);
+        anchorAnimation = 0;
+        releaseAnchorState(80);
+      };
+      const navigateToSection = (target, hash) => {
+        if (anchorAnimation) cancelAnimationFrame(anchorAnimation);
+        rootElement.classList.add("is-anchor-scrolling");
+        const startY = window.scrollY;
+        const targetY = Math.max(0, target.getBoundingClientRect().top + startY - 84);
+        const distance = targetY - startY;
+        const duration = reducedMotion || Math.abs(distance) < 2 ? 0 : Math.min(620, Math.max(260, Math.abs(distance) * .32));
+        const startedAt = performance.now();
+        const finish = () => { anchorAnimation = 0; releaseAnchorState(); };
+        if (!duration) {
+          window.scrollTo(0, targetY);
+          finish();
+        } else {
+          const tick = (now) => {
+            const progress = Math.min(1, (now - startedAt) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            window.scrollTo(0, Math.round(startY + distance * eased));
+            if (progress < 1) anchorAnimation = requestAnimationFrame(tick);
+            else finish();
+          };
+          anchorAnimation = requestAnimationFrame(tick);
+        }
+        try { history.pushState(null, "", hash); } catch (_) { /* Local preview may restrict History API. */ }
+      };
+      $$('a[href^="#"]').forEach(link => link.addEventListener("click", event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const hash = link.getAttribute("href");
+        const target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+        if (!target) return;
+        event.preventDefault();
+        closeMenu();
+        navigateToSection(target, hash);
       }));
+      window.addEventListener("wheel", interruptAnchorScroll, { passive: true });
+      window.addEventListener("touchstart", interruptAnchorScroll, { passive: true });
+      window.addEventListener("keydown", event => {
+        if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) interruptAnchorScroll();
+      });
 
       const revealItems = $$(".reveal");
       revealItems.forEach((element, index) => {
@@ -1034,6 +1101,26 @@
         $("#autonomyTitle").textContent = data[0]; $("#autonomyDescription").textContent = data[1]; $("#autonomyExamples").innerHTML = data[2].map(item => `<li>${item}</li>`).join("");
       }));
 
+      // Accessible tab lists: one Tab stop, arrow keys move between options.
+      $$('[role="tablist"]').forEach(list => {
+        const tabs = $$('[role="tab"]', list);
+        const syncTabStops = () => tabs.forEach(tab => { tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1; });
+        syncTabStops();
+        list.addEventListener("click", () => requestAnimationFrame(syncTabStops));
+        list.addEventListener("keydown", event => {
+          const current = tabs.indexOf(document.activeElement);
+          if (current < 0) return;
+          let next = current;
+          if (["ArrowRight", "ArrowDown"].includes(event.key)) next = (current + 1) % tabs.length;
+          else if (["ArrowLeft", "ArrowUp"].includes(event.key)) next = (current - 1 + tabs.length) % tabs.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          tabs[next].click(); tabs[next].focus(); syncTabStops();
+        });
+      });
+
       /* ===== FAQ ===== */
       $$(".faq-question").forEach(button => button.addEventListener("click", () => {
         const item = button.closest(".faq-item"), willOpen = !item.classList.contains("open");
@@ -1047,10 +1134,20 @@
       /* ===== Accessible demo modal & local-only form ===== */
       const modal = $("#demoModal"), form = $("#demoForm"), formContainer = $("#formContainer"), formResult = $("#formResult");
       let lastFocused = null, generatedBrief = "";
+      const syncModalLabel = () => {
+        if (formResult.classList.contains("show")) {
+          modal.removeAttribute("aria-labelledby");
+          modal.setAttribute("aria-label", "需求摘要已生成");
+        } else {
+          modal.removeAttribute("aria-label");
+          modal.setAttribute("aria-labelledby", "demoTitle");
+        }
+      };
       const openModal = () => {
         lastFocused = document.activeElement;
+        syncModalLabel();
         modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); document.body.classList.add("modal-open");
-        setTimeout(() => $("#name").focus(), 30);
+        setTimeout(() => (formResult.classList.contains("show") ? $(".modal-close") : $("#name")).focus(), 30);
       };
       const closeModal = () => {
         modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); document.body.classList.remove("modal-open");
@@ -1072,10 +1169,13 @@
         event.preventDefault();
         if (!form.reportValidity()) return;
         const data = new FormData(form);
-        generatedBrief = [`NEXORA 产品演示需求`, `姓名：${data.get("name")}`, `工作邮箱：${data.get("email")}`, `公司：${data.get("company")}`, `行业：${data.get("industry")}`, `优先场景：${data.get("usecase") || "待沟通"}`].join("\n");
-        formContainer.style.display = "none"; formResult.classList.add("show"); $(".modal-close").focus();
+        generatedBrief = [`MEXORA 产品演示需求`, `姓名：${data.get("name")}`, `工作邮箱：${data.get("email")}`, `公司：${data.get("company")}`, `行业：${data.get("industry")}`, `优先场景：${data.get("usecase") || "待沟通"}`].join("\n");
+        formContainer.style.display = "none"; formResult.classList.add("show"); syncModalLabel(); $(".modal-close").focus();
       });
       $("#copyBrief").addEventListener("click", () => copyText(generatedBrief, "需求摘要已复制"));
+      $("#editBrief").addEventListener("click", () => {
+        formResult.classList.remove("show"); formContainer.style.display = ""; syncModalLabel(); $("#name").focus();
+      });
       modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
     })();
   </script>
