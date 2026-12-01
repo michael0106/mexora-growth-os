@@ -8,7 +8,7 @@ Turn one business goal into a growth plan that can be approved, executed, measur
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![PRs](https://img.shields.io/badge/PRs-welcome-ff69b4)
 
-![MEXORA product site](docs/preview.png)
+![MEXORA product site — English](docs/preview-en.png)
 
 **[Live site](https://michael0106.github.io/mexora-growth-os/)** · [Architecture](#architecture) · [Modules](#functional-modules) · [Roadmap](#roadmap) · [中文](#中文)
 
@@ -126,7 +126,8 @@ This repository is the **public product site**, not the platform runtime.
 ├── README.md
 ├── LICENSE
 └── docs/
-    └── preview.png
+    ├── preview-en.png # English hero
+    └── preview-zh.png # 中文首屏
 ```
 
 ## Quick start
@@ -169,6 +170,8 @@ MEXORA is a registered trademark.
 把一句业务目标，编译成可审批、可执行、可监测、可回滚的增长计划。
 
 **[在线网站](https://michael0106.github.io/mexora-growth-os/)** · [技术架构](#技术架构) · [功能板块](#功能板块) · [路线图](#路线图)
+
+![MEXORA 官网首屏](docs/preview-zh.png)
 
 ### 为什么需要 MEXORA
 
