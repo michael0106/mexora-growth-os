@@ -7,3 +7,7 @@
 node_modules/
 .env
 .env.*
+
+# 一期系统与内部草稿，不入官网仓库（系统有独立仓库）
+mexora-platform/
+prd/
