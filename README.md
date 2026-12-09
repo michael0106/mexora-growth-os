@@ -24,13 +24,13 @@ Financial growth teams do not lack channels. They lack a system that can decide 
 
 MEXORA works the other way round: **goal and constraints in, governable plan out.**
 
-## Product runtime · v0.10.2
+## Product runtime · v0.10.3
 
-This repository is the public product narrative. The working product is the separate **[mexora-core](https://github.com/michael0106/mexora-core)** runtime: NestJS + PostgreSQL + a zero-build SPA, currently at **v0.10.2** (2026-12-10).
+This repository is the public product narrative. The working product is the separate **[mexora-core](https://github.com/michael0106/mexora-core)** runtime: NestJS + PostgreSQL + a zero-build SPA, currently at **v0.10.3** (2026-12-10).
 
-v0.10.2 rebuilds the poster studio: 20 templates now map to 12 distinct layouts instead of one oversized headline, with 20 independent copy pairs per mode. The default grid is three large columns, every card carries its index, template name, layout type and PNG download, and Chinese copy wraps on punctuation so long lines never overflow or leave a lone mark. The site section **[Product runtime](#runtime)** shows real screens, not mockups.
+v0.10.3 tightens the poster grid: four columns at 1440px, about 303×437 per v2 card and 271×394 in classic, down from 407×576. It drops to three columns at 1180px, two at 960px and one on narrow screens, keeping the template index, layout label and PNG download. This release also restores approval authority for growth leads and removes the analyst’s phantom permission toast. The site section **[Product runtime](#runtime)** shows real screens, not mockups.
 
-![MEXORA v0.10.2 poster studio: 20 designs, 12 layouts](docs/v0.10.2-runtime-en.png)
+![MEXORA v0.10.3 poster studio: four columns, 303px cards](docs/v0.10.3-runtime-en.png)
 
 ## How it works
 
@@ -136,8 +136,8 @@ This repository is the **public product site**, not the platform runtime.
 └── docs/
     ├── preview-en.png         # English product preview
     ├── preview-zh.png         # 中文产品预览
-    ├── v0.10.2-runtime-en.png # v0.10.2 runtime, English
-    └── v0.10.2-runtime-zh.png # v0.10.2 runtime, 中文
+    ├── v0.10.3-runtime-en.png # v0.10.3 runtime, English
+    └── v0.10.3-runtime-zh.png # v0.10.3 runtime, 中文
 ```
 
 ## Quick start
@@ -193,13 +193,13 @@ MEXORA is a registered trademark.
 
 MEXORA 反过来做：**输入目标与约束，输出可治理的计划。**
 
-### 产品运行版 · v0.10.2
+### 产品运行版 · v0.10.3
 
-本仓库是公开的产品叙事站点，实际运行的产品在独立的 **[mexora-core](https://github.com/michael0106/mexora-core)**：NestJS + PostgreSQL + 零构建 SPA，当前版本 **v0.10.2**（2026-12-10）。
+本仓库是公开的产品叙事站点，实际运行的产品在独立的 **[mexora-core](https://github.com/michael0106/mexora-core)**：NestJS + PostgreSQL + 零构建 SPA，当前版本 **v0.10.3**（2026-12-10）。
 
-v0.10.2 把营销海报整组重做：20 套模板对应 12 种独立构图，不再复用同一张大字；三种模式各 20 组文案。默认网格改为 3 列大图，每张卡带编号、模板名、版式类型与 PNG 下载；中文按标点分句换行，长句不越界，也不会在第二行只剩一个标点。官网的 **[产品实机](#runtime)** 区块展示真实界面，不是效果图。
+v0.10.3 把海报网格收紧：1440px 四列，新版单卡约 303×437，经典版约 271×394，比上一版 407×576 明显更紧凑；1180px 三列、960px 两列、窄屏单列。编号、模板名、版式标签与 PNG 下载全部保留。本次还恢复了增长负责人的审批权限，并移除数据分析师登录后的误弹权限提示。官网的 **[产品实机](#runtime)** 区块展示真实界面，不是效果图。
 
-![MEXORA v0.10.2 营销海报：20 套设计、12 种版式](docs/v0.10.2-runtime-zh.png)
+![MEXORA v0.10.3 营销海报：四列、单卡约 303px](docs/v0.10.3-runtime-zh.png)
 
 ### 工作方式
 
