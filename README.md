@@ -24,13 +24,13 @@ Financial growth teams do not lack channels. They lack a system that can decide 
 
 MEXORA works the other way round: **goal and constraints in, governable plan out.**
 
-## Product runtime · v0.10.1
+## Product runtime · v0.10.2
 
-This repository is the public product narrative. The working product is the separate **[mexora-core](https://github.com/michael0106/mexora-core)** runtime: NestJS + PostgreSQL + a zero-build SPA, currently at **v0.10.1** (2026-12-09).
+This repository is the public product narrative. The working product is the separate **[mexora-core](https://github.com/michael0106/mexora-core)** runtime: NestJS + PostgreSQL + a zero-build SPA, currently at **v0.10.2** (2026-12-10).
 
-v0.10 turns acquisition into one traceable chain: quick capture, customer self-entry, QR cards and campaign links all attribute to the same owner. Poster studio now sits inside acquisition as a second-level page with 20 templates, a company-specific invite QR and PNG download, plus a signed public page that creates the client, stamps source and consent, and alerts the sender. The site section **[Product runtime](#runtime)** shows real screens, not mockups.
+v0.10.2 rebuilds the poster studio: 20 templates now map to 12 distinct layouts instead of one oversized headline, with 20 independent copy pairs per mode. The default grid is three large columns, every card carries its index, template name, layout type and PNG download, and Chinese copy wraps on punctuation so long lines never overflow or leave a lone mark. The site section **[Product runtime](#runtime)** shows real screens, not mockups.
 
-![MEXORA v0.10.1 acquisition and poster studio](docs/v0.10.1-runtime-en.png)
+![MEXORA v0.10.2 poster studio: 20 designs, 12 layouts](docs/v0.10.2-runtime-en.png)
 
 ## How it works
 
@@ -136,8 +136,8 @@ This repository is the **public product site**, not the platform runtime.
 └── docs/
     ├── preview-en.png         # English product preview
     ├── preview-zh.png         # 中文产品预览
-    ├── v0.10.1-runtime-en.png # v0.10.1 runtime, English
-    └── v0.10.1-runtime-zh.png # v0.10.1 runtime, 中文
+    ├── v0.10.2-runtime-en.png # v0.10.2 runtime, English
+    └── v0.10.2-runtime-zh.png # v0.10.2 runtime, 中文
 ```
 
 ## Quick start
@@ -193,13 +193,13 @@ MEXORA is a registered trademark.
 
 MEXORA 反过来做：**输入目标与约束，输出可治理的计划。**
 
-### 产品运行版 · v0.10.1
+### 产品运行版 · v0.10.2
 
-本仓库是公开的产品叙事站点，实际运行的产品在独立的 **[mexora-core](https://github.com/michael0106/mexora-core)**：NestJS + PostgreSQL + 零构建 SPA，当前版本 **v0.10.1**（2026-12-09）。
+本仓库是公开的产品叙事站点，实际运行的产品在独立的 **[mexora-core](https://github.com/michael0106/mexora-core)**：NestJS + PostgreSQL + 零构建 SPA，当前版本 **v0.10.2**（2026-12-10）。
 
-v0.10 把获客做成一条可追踪的链路：现场录入、客户自填、扫码名片与渠道链接都归属同一个发起人；营销海报已并进获客工具，作为二级页提供 20 套模板、企业专属邀请二维码与 PNG 下载；公开页提交后自动建档、记录来源与同意，并提醒发起人。官网的 **[产品实机](#runtime)** 区块展示真实界面，不是效果图。
+v0.10.2 把营销海报整组重做：20 套模板对应 12 种独立构图，不再复用同一张大字；三种模式各 20 组文案。默认网格改为 3 列大图，每张卡带编号、模板名、版式类型与 PNG 下载；中文按标点分句换行，长句不越界，也不会在第二行只剩一个标点。官网的 **[产品实机](#runtime)** 区块展示真实界面，不是效果图。
 
-![MEXORA v0.10.1 获客工具与营销海报](docs/v0.10.1-runtime-zh.png)
+![MEXORA v0.10.2 营销海报：20 套设计、12 种版式](docs/v0.10.2-runtime-zh.png)
 
 ### 工作方式
 
