@@ -24,6 +24,14 @@ Financial growth teams do not lack channels. They lack a system that can decide 
 
 MEXORA works the other way round: **goal and constraints in, governable plan out.**
 
+## Product runtime · v0.8.0
+
+This repository is the public product narrative. The working product is the separate **[mexora-core](https://github.com/michael0106/mexora-core)** runtime: NestJS + PostgreSQL + a zero-build SPA, currently at **v0.8.0** (2026-12-09).
+
+v0.8 adds password recovery, single sign-on with old-device recovery, safe company account provisioning, a rebuilt customer workspace, live-data growth recommendations, six-step onboarding and a versioned product-update ledger. The site section **[Product runtime](#runtime)** shows real screens, not mockups.
+
+![MEXORA v0.8 customer workspace](docs/v0.8-runtime-en.png)
+
 ## How it works
 
 ```
@@ -126,8 +134,10 @@ This repository is the **public product site**, not the platform runtime.
 ├── README.md
 ├── LICENSE
 └── docs/
-    ├── preview-en.png # English hero
-    └── preview-zh.png # 中文首屏
+    ├── preview-en.png         # English product preview
+    ├── preview-zh.png         # 中文产品预览
+    ├── v0.8-runtime-en.png    # v0.8 runtime, English
+    └── v0.8-runtime-zh.png    # v0.8 runtime, 中文
 ```
 
 ## Quick start
@@ -144,7 +154,7 @@ No install, no build, no dependencies. Opens on any modern browser, desktop or m
 
 | Horizon | Focus |
 |---|---|
-| **Now** | Product site, design system, interaction prototypes |
+| **Now** | Product site, design system, interaction prototypes, and the v0.8 runtime (security, customer workspace, recommendations, onboarding) |
 | **Next** | Publish the customer state graph schema and journey compiler spec; MCP tool manifests so agents such as Claude, Codex, Doubao, Qwen and Cherry Studio can call governed actions |
 | **Later** | Reference connectors for trading platforms, KYC and messaging; policy-as-code examples; simulation fixtures |
 
@@ -182,6 +192,14 @@ MEXORA is a registered trademark.
 - **AI 要么只能写文案，要么不敢放权。** 团队能生成内容，却无法让模型在缺乏可辩护审计链的情况下触碰预算、KYC 补件或外呼。
 
 MEXORA 反过来做：**输入目标与约束，输出可治理的计划。**
+
+### 产品运行版 · v0.8.0
+
+本仓库是公开的产品叙事站点，实际运行的产品在独立的 **[mexora-core](https://github.com/michael0106/mexora-core)**：NestJS + PostgreSQL + 零构建 SPA，当前版本 **v0.8.0**（2026-12-09）。
+
+v0.8 增加了密码找回、单点登录与旧设备夺回、公司账号安全创建、客户工作台重构、实时数据增长建议、六步新手引导和版本化产品更新台账。官网的 **[产品实机](#runtime)** 区块展示真实界面，不是效果图。
+
+![MEXORA v0.8 客户工作台](docs/v0.8-runtime-zh.png)
 
 ### 工作方式
 
