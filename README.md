@@ -24,13 +24,13 @@ Financial growth teams do not lack channels. They lack a system that can decide 
 
 MEXORA works the other way round: **goal and constraints in, governable plan out.**
 
-## Product runtime · v0.10.3
+## Product runtime · v0.10.4
 
-This repository is the public product narrative. The working product is the separate **[mexora-core](https://github.com/michael0106/mexora-core)** runtime: NestJS + PostgreSQL + a zero-build SPA, currently at **v0.10.3** (2026-12-10).
+This repository is the public product narrative. The working product is the separate **[mexora-core](https://github.com/michael0106/mexora-core)** runtime: NestJS + PostgreSQL + a zero-build SPA, currently at **v0.10.4** (2026-12-10).
 
-v0.10.3 tightens the poster grid: four columns at 1440px, about 303×437 per v2 card and 271×394 in classic, down from 407×576. It drops to three columns at 1180px, two at 960px and one on narrow screens, keeping the template index, layout label and PNG download. This release also restores approval authority for growth leads and removes the analyst’s phantom permission toast. The site section **[Product runtime](#runtime)** shows real screens, not mockups.
+v0.10.4 separates growth plans from journeys. A plan is an editable blueprint for audience, actions, message copy, template and send window; it never sends and is not approved on its own. A journey is the versioned execution generated from a plan, and only an approved version can run. Recommendations are deduplicated by stage, detail pages now show live audience, message copy, send rules and version history, and the poster page has a visible back-to-acquisition button. The site section **[Product runtime](#runtime)** shows real screens, not mockups.
 
-![MEXORA v0.10.3 poster studio: four columns, 303px cards](docs/v0.10.3-runtime-en.png)
+![MEXORA v0.10.4 growth plan detail: blueprint, audience and message timeline](docs/v0.10.4-runtime-en.png)
 
 ## How it works
 
@@ -136,8 +136,8 @@ This repository is the **public product site**, not the platform runtime.
 └── docs/
     ├── preview-en.png         # English product preview
     ├── preview-zh.png         # 中文产品预览
-    ├── v0.10.3-runtime-en.png # v0.10.3 runtime, English
-    └── v0.10.3-runtime-zh.png # v0.10.3 runtime, 中文
+    ├── v0.10.4-runtime-en.png # v0.10.4 runtime, English
+    └── v0.10.4-runtime-zh.png # v0.10.4 runtime, 中文
 ```
 
 ## Quick start
@@ -193,13 +193,13 @@ MEXORA is a registered trademark.
 
 MEXORA 反过来做：**输入目标与约束，输出可治理的计划。**
 
-### 产品运行版 · v0.10.3
+### 产品运行版 · v0.10.4
 
-本仓库是公开的产品叙事站点，实际运行的产品在独立的 **[mexora-core](https://github.com/michael0106/mexora-core)**：NestJS + PostgreSQL + 零构建 SPA，当前版本 **v0.10.3**（2026-12-10）。
+本仓库是公开的产品叙事站点，实际运行的产品在独立的 **[mexora-core](https://github.com/michael0106/mexora-core)**：NestJS + PostgreSQL + 零构建 SPA，当前版本 **v0.10.4**（2026-12-10）。
 
-v0.10.3 把海报网格收紧：1440px 四列，新版单卡约 303×437，经典版约 271×394，比上一版 407×576 明显更紧凑；1180px 三列、960px 两列、窄屏单列。编号、模板名、版式标签与 PNG 下载全部保留。本次还恢复了增长负责人的审批权限，并移除数据分析师登录后的误弹权限提示。官网的 **[产品实机](#runtime)** 区块展示真实界面，不是效果图。
+v0.10.4 把增长计划与旅程彻底分开：计划是可编辑蓝图，定义受众、动作、消息、模板与发送窗口，不发送、不单独审批；旅程是从计划生成的版本化执行，只有审批通过的版本才能运行。推荐草案按阶段去重，详情页补齐实时受众、消息正文、发送规则与版本历史，营销海报页也换上了明显的返回获客按钮。官网的 **[产品实机](#runtime)** 区块展示真实界面，不是效果图。
 
-![MEXORA v0.10.3 营销海报：四列、单卡约 303px](docs/v0.10.3-runtime-zh.png)
+![MEXORA v0.10.4 增长计划详情：蓝图、受众与消息时间线](docs/v0.10.4-runtime-zh.png)
 
 ### 工作方式
 
