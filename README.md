@@ -24,13 +24,13 @@ Financial growth teams do not lack channels. They lack a system that can decide 
 
 MEXORA works the other way round: **goal and constraints in, governable plan out.**
 
-## Product runtime · v0.10.4
+## Product runtime · v0.10.5
 
-This repository is the public product narrative. The working product is the separate **[mexora-core](https://github.com/michael0106/mexora-core)** runtime: NestJS + PostgreSQL + a zero-build SPA, currently at **v0.10.4** (2026-12-10).
+This repository is the public product narrative. The working product is the separate **[mexora-core](https://github.com/michael0106/mexora-core)** runtime: NestJS + PostgreSQL + a zero-build SPA, currently at **v0.10.5** (2026-12-10).
 
-v0.10.4 separates growth plans from journeys. A plan is an editable blueprint for audience, actions, message copy, template and send window; it never sends and is not approved on its own. A journey is the versioned execution generated from a plan, and only an approved version can run. Recommendations are deduplicated by stage, detail pages now show live audience, message copy, send rules and version history, and the poster page has a visible back-to-acquisition button. The site section **[Product runtime](#runtime)** shows real screens, not mockups.
+v0.10.5 adds a run preview to every journey: before running, the page lists every message, template, channel, D+ day, send window and planned reach. Operators can start immediately after approval or schedule a start time, with D+ 0–90 days of delay per node. Runs now traverse every node, record a planned time and promote due queue items automatically. This remains a demo: no live SMS, email or WhatsApp is called. The site section **[Product runtime](#runtime)** shows real screens, not mockups.
 
-![MEXORA v0.10.4 growth plan detail: blueprint, audience and message timeline](docs/v0.10.4-runtime-en.png)
+![MEXORA v0.10.5 journey run: copy, template and timing](docs/v0.10.5-runtime-en.png)
 
 ## How it works
 
@@ -136,8 +136,8 @@ This repository is the **public product site**, not the platform runtime.
 └── docs/
     ├── preview-en.png         # English product preview
     ├── preview-zh.png         # 中文产品预览
-    ├── v0.10.4-runtime-en.png # v0.10.4 runtime, English
-    └── v0.10.4-runtime-zh.png # v0.10.4 runtime, 中文
+    ├── v0.10.5-runtime-en.png # v0.10.5 journey run, English
+    └── v0.10.5-runtime-zh.png # v0.10.5 旅程运行，中文
 ```
 
 ## Quick start
@@ -193,13 +193,13 @@ MEXORA is a registered trademark.
 
 MEXORA 反过来做：**输入目标与约束，输出可治理的计划。**
 
-### 产品运行版 · v0.10.4
+### 产品运行版 · v0.10.5
 
-本仓库是公开的产品叙事站点，实际运行的产品在独立的 **[mexora-core](https://github.com/michael0106/mexora-core)**：NestJS + PostgreSQL + 零构建 SPA，当前版本 **v0.10.4**（2026-12-10）。
+本仓库是公开的产品叙事站点，实际运行的产品在独立的 **[mexora-core](https://github.com/michael0106/mexora-core)**：NestJS + PostgreSQL + 零构建 SPA，当前版本 **v0.10.5**（2026-12-10）。
 
-v0.10.4 把增长计划与旅程彻底分开：计划是可编辑蓝图，定义受众、动作、消息、模板与发送窗口，不发送、不单独审批；旅程是从计划生成的版本化执行，只有审批通过的版本才能运行。推荐草案按阶段去重，详情页补齐实时受众、消息正文、发送规则与版本历史，营销海报页也换上了明显的返回获客按钮。官网的 **[产品实机](#runtime)** 区块展示真实界面，不是效果图。
+v0.10.5 给每条旅程补上运行前预览：运行前逐条列出发什么消息、用哪个模板、走哪个渠道、D+ 第几天、发送窗口和预计触达。可以审批通过后立即开始，也可以指定日期时间开始，每个节点支持 D+ 0–90 天延时。执行器会遍历全部节点、记录计划时间，并自动把到期队列转为模拟发送。当前仍是演示环境，不接真实短信、邮件或 WhatsApp。官网的 **[产品实机](#runtime)** 区块展示真实界面，不是效果图。
 
-![MEXORA v0.10.4 增长计划详情：蓝图、受众与消息时间线](docs/v0.10.4-runtime-zh.png)
+![MEXORA v0.10.5 旅程运行：逐条消息、模板与定时](docs/v0.10.5-runtime-zh.png)
 
 ### 工作方式
 
