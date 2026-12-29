@@ -12,22 +12,20 @@ This repository hosts the marketing and interactive product showcase site. The w
 
 Run `mexora-core` locally to create an account and experience the full product: Customer 360 & relationship graphs, strategy cards, growth plans, automated journeys, unified outreach center, multi-platform social matrix, AI Content Copilot, sales WinPlans, deal forecasting and L0–L4 governance.
 
-## What the site covers
+## What the site covers (fusion edition)
 
-- **Interactive hero workspace** — a miniature live product stage with switchable modules (cockpit, social matrix, unified outreach, strategy & journeys, sales deals), pointer tilt, AI pulse and double-click energy effects.
-- **AI Interactive Lab**
-  - *AI Strategy Brain*: preset or custom growth goals rendered into a 4-step reasoning chain and an executable strategy card that can pre-fill a trial plan.
-  - *Content Studio*: one brief adapted into platform-specific copy styles for X, RedNote, Telegram, LinkedIn, TikTok and WeChat, paired with poster, H5 landing and tracked-link previews—pushable directly into the Outreach queue below.
-- **Six playable capability modules** — social matrix distribution, unified outreach pipeline (click to advance, double-click to pause, sandbox guard), strategy/plan/journey synergy simulator, Customer 360 decision-maker graph, sales forecast crosshair & WinPlan cycle, and L0–L4 autonomy dial with four-eyes approval flow.
-- **Business loop & industry benchmark** — interactive relationship map of growth plans, automated journeys and strategy cards, a five-stage customer lifecycle explorer, and an interactive positioning quadrant.
-- **Vertical solutions & value estimator** — FX/CFD, Insurance and Wealth visual playbooks plus a 5-slider ROI calculator and a native `<dialog>` pilot planner generating a 30/60/90-day rollout blueprint locally in the browser (copy or download `.md`; no form data leaves the browser).
+- **Monumental, non-interactive hero** — centered eyebrow, headline and value proposition in the established navy-and-champagne visual system, followed by a pure-visual growth command core (orbital rings, six capability nodes and four symmetric glass insight cards). No clickable demo controls inside the hero stage; only gentle pointer parallax and ambient light motion.
+- **Industry paradigm benchmark** — the full “记录过去，不等于赢得未来” comparison table across Traditional CRM, Marketing Automation & Journeys, and the MEXORA Growth Execution Hub, paired with four headline metrics.
+- **Six symmetric capability modules (2×3 equal-grid)** — relationship graph node spotlight, strategy/plan/journey flow simulation, unified outreach channel tabs & queue status, multi-platform social distribution waves, deal forecast crosshair with WinPlan cycle, and L0–L4 autonomy dial with live compliance audit stream.
+- **Full-funnel business playbook** — four scenario tabs combining concise value narratives with curated interactive stages: AI Content Studio (platform-tailored copy, poster and H5 previews from one brief), nurture & outreach orchestration, WinPlan bottleneck diagnosis & win strategy cycle, and attribution & four-eyes governance funnel.
+- **Vertical playbooks, vision, ROI & architecture** — FX/CFD, Insurance and Wealth playbooks, positioning vision, ROI calculator, technical architecture and FAQ, plus a native `<dialog>` pilot planner that generates a 30/60/90-day rollout blueprint locally in the browser (copy or download `.md`; no form data leaves the browser).
 
 ## Visual & UX principles
 
-- Product visuals are **hand-crafted inline HTML/CSS/SVG high-fidelity module demonstrations** aligned with the product's own component language—crisp, legible at any zoom, zero AI-art artifacts, and no backend screenshots.
-- Deep-space navy paired with cobalt, cyan and violet accents conveys an AI-native operating system rather than a static financial brochure.
-- Concise value-led bilingual copy (Chinese / English via `?lang=zh|en` and saved preference).
-- Pointer, click and double-click micro-interactions in every section, keyboard-accessible tabs and dialogs, visible focus states and `prefers-reduced-motion` support.
+- **Symmetry and visual discipline first:** two-column capability cards share identical dimensions, typography, demo window chrome and visual weight.
+- **Controlled interaction density:** modules favor ambient live motion and hover feedback over dense click targets; each interactive surface exposes only one small control group.
+- **High-fidelity module demonstrations:** inline HTML/CSS/SVG product visuals matching the product's own component language—no raw backend screenshots and no abstract AI-generated 3D concept art.
+- **Bilingual and accessible:** Chinese / English via `?lang=zh|en` and saved preference, keyboard-accessible tabs and native `<dialog>`, visible focus states and `prefers-reduced-motion` support.
 
 ## Repository structure
 
@@ -35,7 +33,7 @@ Run `mexora-core` locally to create an account and experience the full product: 
 .
 ├── index.html                # Single-file site: inline CSS, bilingual dictionaries and native JS interactions
 ├── assets/
-│   └── og-cover.png          # Social share card rendered from the interactive product stage
+│   └── og-cover.png          # Social share card rendered from the brand hero
 └── README.md
 ```
 
